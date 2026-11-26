@@ -24,8 +24,10 @@ mask() { # mask <file> <占位符> <值>
 }
 
 # 1. Skills：以 ~/.agents/skills 为源（pi 独有的 modlens 也收编）
+# magpie 11-23 起把 skills 改为 symlink 布局，cp -r 对「symlink→已有目录」会报错；
+# 改用 tar -h 管道（跟随链接复制内容），与 apply.sh 的复制方式对齐
 mkdir -p "$AGENTS_DIR/skills"
-cp -r "$HOME/.agents/skills/." "$AGENTS_DIR/skills/"
+(cd "$HOME/.agents/skills" && tar chf - --exclude='.git' --exclude='__pycache__' --exclude='node_modules' --exclude='.DS_Store' .) | (cd "$AGENTS_DIR/skills" && tar xf -)
 [ -d "$HOME/.pi/agent/skills/modlens" ] && cp -r "$HOME/.pi/agent/skills/modlens" "$AGENTS_DIR/skills/"
 find "$AGENTS_DIR/skills" -depth -type d \( -name .git -o -name __pycache__ -o -name node_modules \) -exec rm -rf {} + 2>/dev/null || true
 find "$AGENTS_DIR/skills" -name .DS_Store -delete 2>/dev/null || true
@@ -56,7 +58,11 @@ if [ -f "$HOME/.codex/config.toml" ]; then
 fi
 [ -f "$HOME/.codex/AGENTS.md" ] && cp "$HOME/.codex/AGENTS.md" "$AGENTS_DIR/codex/AGENTS.md"
 
-# 5. 提交推送
+# 5. Paseo：config.json 无密钥无绝对路径，全平台共享单文件
+[ -f "$HOME/.paseo/config.json" ] && mkdir -p "$AGENTS_DIR/paseo" && cp "$HOME/.paseo/config.json" "$AGENTS_DIR/paseo/config.json"
+echo "[回收] paseo/config.json"
+
+# 6. 提交推送
 cd "$REPO"
 git add -A
 if git diff --cached --quiet; then

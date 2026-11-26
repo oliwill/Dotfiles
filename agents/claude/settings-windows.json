@@ -1,100 +1,2924 @@
 {
-  "enabledPlugins": {
-    "glm-plan-bug@zai-coding-plugins": true,
-    "glm-plan-usage@zai-coding-plugins": true
-  },
   "env": {
+    "CLAUDE_CODE_MAX_CONTEXT_TOKENS": "256000",
+    "CLAUDE_CODE_AUTO_MODE_SERVER": "0",
+    "CLAUDE_CODE_MODEL_CAPABILITIES": "group/plan-research=effort;group/plan-fast=effort;group/relay-coding=effort;group/plan-writing=effort;auto/claude-fable-5-1=effort,xhigh_effort,max_effort;auto/claude-haiku-5-5=effort,xhigh_effort,max_effort;auto/claude-opus-5=effort,xhigh_effort,max_effort;auto/claude-opus-5-5=effort,xhigh_effort,max_effort;auto/claude-sonnet-5=effort,xhigh_effort,max_effort;auto/claude-sonnet-5-5=effort,xhigh_effort,max_effort;auto/claude-fable-5-2=effort,xhigh_effort,max_effort;auto/glm-5.3=effort,xhigh_effort,max_effort;auto/glm-5.3-flash=effort,xhigh_effort,max_effort;auto/claude-fable-5=effort,xhigh_effort,max_effort;auto/claude-opus-4-5=effort;auto/claude-opus-4-6=effort,max_effort;auto/claude-opus-4-7=effort,xhigh_effort,max_effort;auto/claude-opus-4-8=effort,xhigh_effort,max_effort;auto/gpt-5.5=effort,xhigh_effort;auto/gpt-5.6=effort,xhigh_effort,max_effort;auto/gpt-5.6-sol=effort,xhigh_effort,max_effort;auto/gpt-5.6-terra=effort,xhigh_effort,max_effort;auto/gpt-6-astra=effort,xhigh_effort,max_effort;auto/gpt-6-sol=effort,xhigh_effort,max_effort;auto/gpt-6.1-sol=effort,xhigh_effort,max_effort;auto/deepseek-v4-pro=effort;auto/gpt-5.6-luna=effort,xhigh_effort,max_effort;auto/gpt-6-luna=effort,xhigh_effort,max_effort;auto/grok-4.7=effort,xhigh_effort;auto/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;auto/kimi-k3=effort,xhigh_effort,max_effort;auto/grok-4.5=effort;auto/hy3=effort;auto/glm-5.2=effort;auto/gpt-6.1-terra=effort,xhigh_effort,max_effort;auto/kimi-k3.1-pro=effort,xhigh_effort,max_effort;auto/gemini-3.8-flash=effort;auto/gemini-3.5-flash-lite=effort;auto/gemini-3.5-flash=effort;auto/gemini-3.1-flash-lite=effort;auto/gpt-5.5-pro=effort,xhigh_effort;auto/deepseek-v4-flash=effort;auto/gpt-5.4-nano=effort,xhigh_effort;auto/gpt-5.4-mini=effort,xhigh_effort;auto/glm-5-turbo=effort;auto/gpt-5.4-pro=effort,xhigh_effort;auto/gpt-5.4=effort,xhigh_effort;auto/gpt-5.3-codex=effort,xhigh_effort;auto/gemini-3.1-pro-preview=effort;auto/gemini-3-flash-preview=effort;auto/gemini-2.5-flash-lite=effort;auto/gemini-2.5-flash=effort;auto/gemini-2.5-pro=effort;yylx/claude-fable-5-1=effort,xhigh_effort,max_effort;yylx/claude-haiku-5-5=effort,xhigh_effort,max_effort;yylx/claude-opus-5=effort,xhigh_effort,max_effort;yylx/claude-opus-5-5=effort,xhigh_effort,max_effort;yylx/claude-sonnet-5=effort,xhigh_effort,max_effort;yylx/claude-sonnet-5-5=effort,xhigh_effort,max_effort;yylx/claude-fable-5-2=effort,xhigh_effort,max_effort;zhipu/glm-5.3=effort,xhigh_effort,max_effort;zhipu/glm-5.3-flash=effort,xhigh_effort,max_effort;input/claude-fable-5=effort,xhigh_effort,max_effort;input/claude-fable-5-1=effort,xhigh_effort,max_effort;input/claude-opus-4-5-20251101=effort;input/claude-opus-4-6=effort,max_effort;input/claude-opus-4-7=effort,xhigh_effort,max_effort;input/claude-opus-4-8=effort,xhigh_effort,max_effort;input/claude-opus-5=effort,xhigh_effort,max_effort;input/claude-opus-5-5=effort,xhigh_effort,max_effort;input/claude-sonnet-5=effort,xhigh_effort,max_effort;ciii-codex/gpt-5.5=effort,xhigh_effort;ciii-codex/gpt-5.6=effort,xhigh_effort,max_effort;ciii-codex/gpt-5.6-sol=effort,xhigh_effort,max_effort;ciii-codex/gpt-5.6-terra=effort,xhigh_effort,max_effort;ciii-codex/gpt-6=effort,xhigh_effort,max_effort;ciii-codex/gpt-6-astra=effort,xhigh_effort,max_effort;ciii-codex/gpt-6-sol=effort,xhigh_effort,max_effort;ciii-codex/gpt-6.1-sol=effort,xhigh_effort,max_effort;deepseek/deepseek-v4-pro=effort,xhigh_effort,max_effort;deepseek/deepseek-flash=effort,xhigh_effort,max_effort;openrouter/anthropic/claude-haiku-5-5=effort,xhigh_effort,max_effort;openrouter/anthropic/claude-opus-5-5=effort,xhigh_effort,max_effort;openrouter/anthropic/claude-fable-5-1=effort,xhigh_effort,max_effort;openrouter/nex-agi/nex-n2.6=effort;openrouter/thinkingmachines/inkling-2-small:free=effort,xhigh_effort,max_effort;openrouter/anthropic/claude-fable-5-2=effort,xhigh_effort,max_effort;openrouter/anthropic/claude-fable-5-2:batch=effort,xhigh_effort,max_effort;openrouter/meta/muse-ember=effort,xhigh_effort,max_effort;openrouter/google/gemini-omni-1.2-flash=effort;openrouter/google/gemini-omni-1.1-flash=effort;openrouter/tencent/hy4=effort;openrouter/z-ai/glm-5.3-flashx-legal=effort,xhigh_effort,max_effort;openrouter/particle-ai/particle-1=effort,xhigh_effort,max_effort;openrouter/openai/gpt-6.1-terra-pro=effort,xhigh_effort,max_effort;openrouter/openai/gpt-6.1-terra-pro:batch=effort,xhigh_effort,max_effort;openrouter/openai/gpt-6.1-terra=effort,xhigh_effort,max_effort;openrouter/openai/gpt-6.1-terra:batch=effort,xhigh_effort,max_effort;openrouter/moonshotai/kimi-k3.1-pro=effort,xhigh_effort,max_effort;openrouter/minimax/minimax-m3.1-flash=effort,xhigh_effort,max_effort;openrouter/deepseek/deepseek-v4.1-flash-1017=effort,xhigh_effort,max_effort;openrouter/deepseek/deepseek-v4.1-flash-1017:batch=effort,xhigh_effort,max_effort;openrouter/reflection/beam-1.0-501b-a23b=effort,xhigh_effort,max_effort;openrouter/meta/muse-spark-open=effort,xhigh_effort;openrouter/nvidia/nemotron-3.5-super-vl=effort;openrouter/google/gemini-4-argon=effort;openrouter/google/gemini-4-argon:batch=effort;openrouter/meta/muse-wonder=effort,xhigh_effort,max_effort;openrouter/stepfun/step-5-preview=effort;openrouter/anthropic/claude-haiku-5-5:batch=effort,xhigh_effort,max_effort;openrouter/mistralai/mistral-large-4-0=effort;openrouter/openai/gpt-6.1-sol-pro=effort,xhigh_effort,max_effort;openrouter/openai/gpt-6.1-sol-pro:batch=effort,xhigh_effort,max_effort;openrouter/openai/gpt-6.1-sol=effort,xhigh_effort,max_effort;openrouter/openai/gpt-6.1-sol:batch=effort,xhigh_effort,max_effort;openrouter/anthropic/claude-sonnet-5-5=effort,xhigh_effort,max_effort;openrouter/anthropic/claude-sonnet-5-5:batch=effort,xhigh_effort,max_effort;openrouter/perceptron/perceptron-mk1.5=effort;openrouter/fireworks/ember-1=effort,xhigh_effort,max_effort;openrouter/z-ai/glm-5.3-prime=effort,xhigh_effort,max_effort;openrouter/qwen/qwen3.8-max-prime=effort,xhigh_effort;openrouter/aion-labs/aion-3.5-mini=effort,xhigh_effort,max_effort;openrouter/aion-labs/aion-3.5=effort,xhigh_effort,max_effort;openrouter/upstage/solar-mini4=effort,xhigh_effort,max_effort;openrouter/openai/gpt-6-luna-pro=effort,xhigh_effort,max_effort;openrouter/openai/gpt-6-luna-pro:batch=effort,xhigh_effort,max_effort;openrouter/openai/gpt-6-luna=effort,xhigh_effort,max_effort;openrouter/openai/gpt-6-luna:batch=effort,xhigh_effort,max_effort;openrouter/openai/gpt-6-sol-pro=effort,xhigh_effort,max_effort;openrouter/openai/gpt-6-sol-pro:batch=effort,xhigh_effort,max_effort;openrouter/openai/gpt-6-sol=effort,xhigh_effort,max_effort;openrouter/openai/gpt-6-sol:batch=effort,xhigh_effort,max_effort;openrouter/anthropic/claude-opus-5-5:batch=effort,xhigh_effort,max_effort;openrouter/x-ai/grok-4.7=effort,xhigh_effort;openrouter/x-ai/grok-4.7:batch=effort,xhigh_effort;openrouter/prism-ml/ternary-bonsai-2-27b=effort,xhigh_effort;openrouter/z-ai/glm-5.3-flashx=effort,xhigh_effort,max_effort;openrouter/~deepseek/deepseek-pro-latest=effort,xhigh_effort,max_effort;openrouter/~deepseek/deepseek-flash-latest=effort,xhigh_effort,max_effort;openrouter/~openai/gpt-astra-latest=effort,xhigh_effort,max_effort;openrouter/~openai/gpt-sol-latest=effort,xhigh_effort,max_effort;openrouter/~openai/gpt-terra-latest=effort,xhigh_effort,max_effort;openrouter/~openai/gpt-luna-latest=effort,xhigh_effort,max_effort;openrouter/sakana/fugu-ultra-v2=effort,xhigh_effort,max_effort;openrouter/sakana/fugu-max=effort,xhigh_effort,max_effort;openrouter/deepseek/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;openrouter/deepseek/deepseek-v4.1-flash:batch=effort,xhigh_effort,max_effort;openrouter/nex-agi/nex-n2.5-mini=effort;openrouter/nex-agi/nex-n2.5-pro=effort;openrouter/openai/gpt-6-astra=effort,xhigh_effort,max_effort;openrouter/openai/gpt-6-astra:batch=effort,xhigh_effort,max_effort;openrouter/openai/gpt-6-astra-pro=effort,xhigh_effort,max_effort;openrouter/openai/gpt-6-astra-pro:batch=effort,xhigh_effort,max_effort",
+    "ANTHROPIC_SMALL_FAST_MODEL": "group/plan-fast",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "128000",
     "ANTHROPIC_AUTH_TOKEN": "magpie",
     "ANTHROPIC_BASE_URL": "http://127.0.0.1:3425",
-    "ANTHROPIC_DEFAULT_FABLE_MODEL": "group/plan-writing",
-    "ANTHROPIC_DEFAULT_FABLE_MODEL_NAME": "长文与写作 · Kimi优先",
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": "group/plan-fast",
-    "ANTHROPIC_DEFAULT_HAIKU_MODEL_NAME": "快速整理 · GLM Flash",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "group/plan-writing",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL_NAME": "长文与写作 · Kimi优先",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "group/relay-coding",
     "ANTHROPIC_DEFAULT_SONNET_MODEL": "group/plan-research",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL_NAME": "研究与日常 · GLM优先",
     "API_TIMEOUT_MS": "3000000",
     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
-    "CLAUDE_CODE_SUBAGENT_MODEL": "group/plan-research",
-    "ANTHROPIC_SMALL_FAST_MODEL": "group/plan-fast",
     "CLAUDE_CODE_EFFORT_LEVEL": "high",
-    "CLAUDE_CODE_MAX_CONTEXT_TOKENS": "256000",
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "ENABLE_TOOL_SEARCH": "true",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL_NAME": "研究与日常 · GLM优先",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL_NAME": "快速整理 · GLM Flash",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "group/plan-research",
     "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "256000"
+  },
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Lzw/.claude/skills/magpie-skills/**)",
+      "Read(//c/Users/Lzw/.config/magpie/library/skills/**)"
+    ]
+  },
+  "model": "sonnet",
+  "modelPicker": {
+    "options": [
+      {
+        "description": "via magpie",
+        "label": "研究与日常 · GLM优先 · routing group",
+        "model": "group/plan-research"
+      },
+      {
+        "description": "via magpie",
+        "label": "快速整理 · GLM Flash · routing group",
+        "model": "group/plan-fast"
+      },
+      {
+        "description": "via magpie",
+        "label": "长文与写作 · Sonnet/GLM · routing group",
+        "model": "group/plan-writing"
+      },
+      {
+        "description": "via magpie",
+        "label": "重型编码 · Claude中转容灾 · routing group",
+        "model": "group/relay-coding"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Fable 5.1 · routing group",
+        "model": "auto/claude-fable-5-1[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Haiku 5.5 · routing group",
+        "model": "auto/claude-haiku-5-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 5 · routing group",
+        "model": "auto/claude-opus-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 5.5 · routing group",
+        "model": "auto/claude-opus-5-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Sonnet 5 · routing group",
+        "model": "auto/claude-sonnet-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Sonnet 5.5 · routing group",
+        "model": "auto/claude-sonnet-5-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Fable 5.2 · routing group",
+        "model": "auto/claude-fable-5-2[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5.3 · routing group",
+        "model": "auto/glm-5.3[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5.3-Flash · routing group",
+        "model": "auto/glm-5.3-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Fable 5 · routing group",
+        "model": "auto/claude-fable-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 4.5 (latest) · routing group",
+        "model": "auto/claude-opus-4-5"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 4.6 · routing group",
+        "model": "auto/claude-opus-4-6[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 4.7 · routing group",
+        "model": "auto/claude-opus-4-7[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 4.8 · routing group",
+        "model": "auto/claude-opus-4-8[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Codex Auto Review · routing group",
+        "model": "auto/codex-auto-review"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.5 · routing group",
+        "model": "auto/gpt-5.5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.6 · routing group",
+        "model": "auto/gpt-5.6"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.6 Sol · routing group",
+        "model": "auto/gpt-5.6-sol[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.6 Terra · routing group",
+        "model": "auto/gpt-5.6-terra[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6 Astra · routing group",
+        "model": "auto/gpt-6-astra[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6 Sol · routing group",
+        "model": "auto/gpt-6-sol[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6.1 Sol · routing group",
+        "model": "auto/gpt-6.1-sol[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek V4 Pro · routing group",
+        "model": "auto/deepseek-v4-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.6 Luna · routing group",
+        "model": "auto/gpt-5.6-luna[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6 Luna · routing group",
+        "model": "auto/gpt-6-luna[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "MiMo-V2.6-Flash · routing group",
+        "model": "auto/mimo-v2.6-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "MiMo-V2.6-Pro · routing group",
+        "model": "auto/mimo-v2.6-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Grok 4.7 · routing group",
+        "model": "auto/grok-4.7"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek V4.1 Flash · routing group",
+        "model": "auto/deepseek-v4.1-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.8 Flash · routing group",
+        "model": "auto/qwen3.8-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Kimi K3 · routing group",
+        "model": "auto/kimi-k3[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Grok 4.5 · routing group",
+        "model": "auto/grok-4.5"
+      },
+      {
+        "description": "via magpie",
+        "label": "Hy3 · routing group",
+        "model": "auto/hy3"
+      },
+      {
+        "description": "via magpie",
+        "label": "LongCat-2.0 · routing group",
+        "model": "auto/longcat-2.0[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5.2 · routing group",
+        "model": "auto/glm-5.2[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Kimi K2.7 Code · routing group",
+        "model": "auto/kimi-k2.7-code"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.7 Plus · routing group",
+        "model": "auto/qwen3.7-plus[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "MiniMax-M3 · routing group",
+        "model": "auto/minimax-m3[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6.1 Terra · routing group",
+        "model": "auto/gpt-6.1-terra[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Kimi K3.1 Pro · routing group",
+        "model": "auto/kimi-k3.1-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 3.8 Flash · routing group",
+        "model": "auto/gemini-3.8-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 3.5 Flash Lite · routing group",
+        "model": "auto/gemini-3.5-flash-lite[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 3.5 Flash · routing group",
+        "model": "auto/gemini-3.5-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 3.1 Flash Lite · routing group",
+        "model": "auto/gemini-3.1-flash-lite[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.5 Pro · routing group",
+        "model": "auto/gpt-5.5-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek V4 Flash · routing group",
+        "model": "auto/deepseek-v4-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.4 nano · routing group",
+        "model": "auto/gpt-5.4-nano"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.4 mini · routing group",
+        "model": "auto/gpt-5.4-mini"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5-Turbo · routing group",
+        "model": "auto/glm-5-turbo"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.4 Pro · routing group",
+        "model": "auto/gpt-5.4-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.4 · routing group",
+        "model": "auto/gpt-5.4[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.3 Codex · routing group",
+        "model": "auto/gpt-5.3-codex"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 3.1 Pro Preview · routing group",
+        "model": "auto/gemini-3.1-pro-preview[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 3 Flash Preview · routing group",
+        "model": "auto/gemini-3-flash-preview[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 2.5 Flash-Lite · routing group",
+        "model": "auto/gemini-2.5-flash-lite[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 2.5 Flash · routing group",
+        "model": "auto/gemini-2.5-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 2.5 Pro · routing group",
+        "model": "auto/gemini-2.5-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Fable 5.1 · 鱼鱼连线",
+        "model": "yylx/claude-fable-5-1[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Haiku 5.5 · 鱼鱼连线",
+        "model": "yylx/claude-haiku-5-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 5 · 鱼鱼连线",
+        "model": "yylx/claude-opus-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 5.5 · 鱼鱼连线",
+        "model": "yylx/claude-opus-5-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Sonnet 5 · 鱼鱼连线",
+        "model": "yylx/claude-sonnet-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Sonnet 5.5 · 鱼鱼连线",
+        "model": "yylx/claude-sonnet-5-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Fable 5.2 · 鱼鱼连线",
+        "model": "yylx/claude-fable-5-2[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5.3 · GLM",
+        "model": "zhipu/glm-5.3[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5.3-Flash · GLM",
+        "model": "zhipu/glm-5.3-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Fable 5 · input",
+        "model": "input/claude-fable-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Fable 5.1 · input",
+        "model": "input/claude-fable-5-1[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 4.5 · input",
+        "model": "input/claude-opus-4-5-20251101"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 4.6 · input",
+        "model": "input/claude-opus-4-6[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 4.7 · input",
+        "model": "input/claude-opus-4-7[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 4.8 · input",
+        "model": "input/claude-opus-4-8[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 5 · input",
+        "model": "input/claude-opus-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 5.5 · input",
+        "model": "input/claude-opus-5-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Sonnet 5 · input",
+        "model": "input/claude-sonnet-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "codex-auto-review · Ciii Codex",
+        "model": "ciii-codex/codex-auto-review"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.5 · Ciii Codex",
+        "model": "ciii-codex/gpt-5.5"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.6 · Ciii Codex",
+        "model": "ciii-codex/gpt-5.6"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.6 Sol · Ciii Codex",
+        "model": "ciii-codex/gpt-5.6-sol"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.6 Terra · Ciii Codex",
+        "model": "ciii-codex/gpt-5.6-terra"
+      },
+      {
+        "description": "via magpie",
+        "label": "gpt-6 · Ciii Codex",
+        "model": "ciii-codex/gpt-6"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6 Astra · Ciii Codex",
+        "model": "ciii-codex/gpt-6-astra"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6 Sol · Ciii Codex",
+        "model": "ciii-codex/gpt-6-sol"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6.1 Sol · Ciii Codex",
+        "model": "ciii-codex/gpt-6.1-sol"
+      },
+      {
+        "description": "via magpie",
+        "label": "gpt-reserve · Ciii Codex",
+        "model": "ciii-codex/gpt-reserve"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek-V4-Pro · DeepSeek",
+        "model": "deepseek/deepseek-v4-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek-V4.1-Flash · DeepSeek",
+        "model": "deepseek/deepseek-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Haiku 5.5 · OpenRouter",
+        "model": "openrouter/anthropic/claude-haiku-5-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 5.5 · OpenRouter",
+        "model": "openrouter/anthropic/claude-opus-5-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Fable 5.1 · OpenRouter",
+        "model": "openrouter/anthropic/claude-fable-5-1[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Nex-N2.6 · OpenRouter",
+        "model": "openrouter/nex-agi/nex-n2.6"
+      },
+      {
+        "description": "via magpie",
+        "label": "Inkling 2 Small · OpenRouter",
+        "model": "openrouter/thinkingmachines/inkling-2-small:free[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Fable 5.2 · OpenRouter",
+        "model": "openrouter/anthropic/claude-fable-5-2[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "anthropic/claude-fable-5.2:batch · OpenRouter",
+        "model": "openrouter/anthropic/claude-fable-5-2:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Muse Ember · OpenRouter",
+        "model": "openrouter/meta/muse-ember[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "LFM3-1.7B · OpenRouter",
+        "model": "openrouter/liquid/lfm-3-1.7b"
+      },
+      {
+        "description": "via magpie",
+        "label": "LFM3-1.7B (free) · OpenRouter",
+        "model": "openrouter/liquid/lfm-3-1.7b:free"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini Omni 1.2 Flash · OpenRouter",
+        "model": "openrouter/google/gemini-omni-1.2-flash"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini Omni 1.1 Flash · OpenRouter",
+        "model": "openrouter/google/gemini-omni-1.1-flash"
+      },
+      {
+        "description": "via magpie",
+        "label": "Ripple 65B Preview · OpenRouter",
+        "model": "openrouter/ricursiveai/ripple-65b-preview[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Hy4 · OpenRouter",
+        "model": "openrouter/tencent/hy4[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5.3-FlashX-Legal · OpenRouter",
+        "model": "openrouter/z-ai/glm-5.3-flashx-legal[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Particle-1 · OpenRouter",
+        "model": "openrouter/particle-ai/particle-1[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6.1 Terra Pro · OpenRouter",
+        "model": "openrouter/openai/gpt-6.1-terra-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT 6.1 Terra Pro · OpenRouter",
+        "model": "openrouter/openai/gpt-6.1-terra-pro:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6.1 Terra · OpenRouter",
+        "model": "openrouter/openai/gpt-6.1-terra[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "openai/gpt-6.1-terra:batch · OpenRouter",
+        "model": "openrouter/openai/gpt-6.1-terra:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Kimi K3.1 Pro · OpenRouter",
+        "model": "openrouter/moonshotai/kimi-k3.1-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Flint (free) · OpenRouter",
+        "model": "openrouter/recursive/flint-v1.0:free"
+      },
+      {
+        "description": "via magpie",
+        "label": "MiniMax-M3.1-Flash · OpenRouter",
+        "model": "openrouter/minimax/minimax-m3.1-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek V4.1 Flash 1017 · OpenRouter",
+        "model": "openrouter/deepseek/deepseek-v4.1-flash-1017[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "deepseek/deepseek-v4.1-flash-1017:batch · OpenRouter",
+        "model": "openrouter/deepseek/deepseek-v4.1-flash-1017:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Glimpse · OpenRouter",
+        "model": "openrouter/elorian/glimpse"
+      },
+      {
+        "description": "via magpie",
+        "label": "xingchen-agi/xing4.0-29b-a4b:free · OpenRouter",
+        "model": "openrouter/xingchen-agi/xing4.0-29b-a4b:free"
+      },
+      {
+        "description": "via magpie",
+        "label": "Beam 1.0 501B A23B · OpenRouter",
+        "model": "openrouter/reflection/beam-1.0-501b-a23b[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Ternary Bonsai 2 9B · OpenRouter",
+        "model": "openrouter/prism-ml/ternary-bonsai-2-9b"
+      },
+      {
+        "description": "via magpie",
+        "label": "Moondream 3 Preview · OpenRouter",
+        "model": "openrouter/moondream/moondream3-preview"
+      },
+      {
+        "description": "via magpie",
+        "label": "Moondream 3.1 · OpenRouter",
+        "model": "openrouter/moondream/moondream3.1-9b-a2b"
+      },
+      {
+        "description": "via magpie",
+        "label": "Muse Spark Open · OpenRouter",
+        "model": "openrouter/meta/muse-spark-open[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Nemotron 3.5 Super VL · OpenRouter",
+        "model": "openrouter/nvidia/nemotron-3.5-super-vl[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Nemotron 3.5 Super VL (free) · OpenRouter",
+        "model": "openrouter/nvidia/nemotron-3.5-super-vl:free[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Pareto 26.10 · OpenRouter",
+        "model": "openrouter/unbiased/pareto-26.10[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Pareto Latest · OpenRouter",
+        "model": "openrouter/~unbiased/pareto-latest[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Pareto 26.9 · OpenRouter",
+        "model": "openrouter/unbiased/pareto-26.9"
+      },
+      {
+        "description": "via magpie",
+        "label": "LFM2.5-24B-A2B · OpenRouter",
+        "model": "openrouter/liquid/lfm-2.5-24b-a2b"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 4 Argon · OpenRouter",
+        "model": "openrouter/google/gemini-4-argon[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "google/gemini-4-argon:batch · OpenRouter",
+        "model": "openrouter/google/gemini-4-argon:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Summarize · OpenRouter",
+        "model": "openrouter/scaledown/summarize[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Extract · OpenRouter",
+        "model": "openrouter/scaledown/extract[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Muse Wonder · OpenRouter",
+        "model": "openrouter/meta/muse-wonder[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Step 5 Preview · OpenRouter",
+        "model": "openrouter/stepfun/step-5-preview[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "anthropic/claude-haiku-5.5:batch · OpenRouter",
+        "model": "openrouter/anthropic/claude-haiku-5-5:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Mistral Large 4 · OpenRouter",
+        "model": "openrouter/mistralai/mistral-large-4-0[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Ling 3.1 Flash · OpenRouter",
+        "model": "openrouter/inclusionai/ling-3.1-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6.1 Sol Pro · OpenRouter",
+        "model": "openrouter/openai/gpt-6.1-sol-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "openai/gpt-6.1-sol-pro:batch · OpenRouter",
+        "model": "openrouter/openai/gpt-6.1-sol-pro:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6.1 Sol · OpenRouter",
+        "model": "openrouter/openai/gpt-6.1-sol[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "openai/gpt-6.1-sol:batch · OpenRouter",
+        "model": "openrouter/openai/gpt-6.1-sol:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Sonnet 5.5 · OpenRouter",
+        "model": "openrouter/anthropic/claude-sonnet-5-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "anthropic/claude-sonnet-5.5:batch · OpenRouter",
+        "model": "openrouter/anthropic/claude-sonnet-5-5:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Perceptron Mk1.5 · OpenRouter",
+        "model": "openrouter/perceptron/perceptron-mk1.5"
+      },
+      {
+        "description": "via magpie",
+        "label": "Ember-1 · OpenRouter",
+        "model": "openrouter/fireworks/ember-1[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM 5.3 Prime · OpenRouter",
+        "model": "openrouter/z-ai/glm-5.3-prime[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen 3.8 Max Prime · OpenRouter",
+        "model": "openrouter/qwen/qwen3.8-max-prime[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Aion 3.5 Mini · OpenRouter",
+        "model": "openrouter/aion-labs/aion-3.5-mini"
+      },
+      {
+        "description": "via magpie",
+        "label": "Aion 3.5 · OpenRouter",
+        "model": "openrouter/aion-labs/aion-3.5"
+      },
+      {
+        "description": "via magpie",
+        "label": "Solar Mini 4 · OpenRouter",
+        "model": "openrouter/upstage/solar-mini4"
+      },
+      {
+        "description": "via magpie",
+        "label": "Command A+ · OpenRouter",
+        "model": "openrouter/cohere/command-a-plus"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6 Luna Pro · OpenRouter",
+        "model": "openrouter/openai/gpt-6-luna-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT 6 Luna Pro · OpenRouter",
+        "model": "openrouter/openai/gpt-6-luna-pro:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6 Luna · OpenRouter",
+        "model": "openrouter/openai/gpt-6-luna[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "openai/gpt-6-luna:batch · OpenRouter",
+        "model": "openrouter/openai/gpt-6-luna:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6 Sol Pro · OpenRouter",
+        "model": "openrouter/openai/gpt-6-sol-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT 6 Sol Pro · OpenRouter",
+        "model": "openrouter/openai/gpt-6-sol-pro:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6 Sol · OpenRouter",
+        "model": "openrouter/openai/gpt-6-sol[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "openai/gpt-6-sol:batch · OpenRouter",
+        "model": "openrouter/openai/gpt-6-sol:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "anthropic/claude-opus-5.5:batch · OpenRouter",
+        "model": "openrouter/anthropic/claude-opus-5-5:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "MiMo-V2.6-Pro-UltraSpeed · OpenRouter",
+        "model": "openrouter/xiaomi/mimo-v2.6-pro-ultraspeed[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "MiMo-V2.6-Flash · OpenRouter",
+        "model": "openrouter/xiaomi/mimo-v2.6-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "MiMo-V2.6-Pro · OpenRouter",
+        "model": "openrouter/xiaomi/mimo-v2.6-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Grok 4.7 · OpenRouter",
+        "model": "openrouter/x-ai/grok-4.7"
+      },
+      {
+        "description": "via magpie",
+        "label": "x-ai/grok-4.7:batch · OpenRouter",
+        "model": "openrouter/x-ai/grok-4.7:batch"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.8 Omni Flash · OpenRouter",
+        "model": "openrouter/qwen/qwen3.8-omni-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Ternary Bonsai 2 27B · OpenRouter",
+        "model": "openrouter/prism-ml/ternary-bonsai-2-27b"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM 5.3 FlashX · OpenRouter",
+        "model": "openrouter/z-ai/glm-5.3-flashx[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek Pro Latest · OpenRouter",
+        "model": "openrouter/~deepseek/deepseek-pro-latest[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek Flash Latest · OpenRouter",
+        "model": "openrouter/~deepseek/deepseek-flash-latest[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Schematron V2 Turbo · OpenRouter",
+        "model": "openrouter/inference-net/schematron-v2-turbo"
+      },
+      {
+        "description": "via magpie",
+        "label": "Schematron V2 Small · OpenRouter",
+        "model": "openrouter/inference-net/schematron-v2-small"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT Astra Latest · OpenRouter",
+        "model": "openrouter/~openai/gpt-astra-latest[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT Sol Latest · OpenRouter",
+        "model": "openrouter/~openai/gpt-sol-latest[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT Terra Latest · OpenRouter",
+        "model": "openrouter/~openai/gpt-terra-latest[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT Luna Latest · OpenRouter",
+        "model": "openrouter/~openai/gpt-luna-latest[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Fugu Ultra v2 · OpenRouter",
+        "model": "openrouter/sakana/fugu-ultra-v2[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Fugu Max · OpenRouter",
+        "model": "openrouter/sakana/fugu-max[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Ling 3.0 Flash VL · OpenRouter",
+        "model": "openrouter/inclusionai/ling-3.0-flash-vl"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek V4.1 Flash · OpenRouter",
+        "model": "openrouter/deepseek/deepseek-v4.1-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "deepseek/deepseek-v4.1-flash:batch · OpenRouter",
+        "model": "openrouter/deepseek/deepseek-v4.1-flash:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Nex-N2.5-Mini · OpenRouter",
+        "model": "openrouter/nex-agi/nex-n2.5-mini"
+      },
+      {
+        "description": "via magpie",
+        "label": "Nex-N2.5-Pro · OpenRouter",
+        "model": "openrouter/nex-agi/nex-n2.5-pro"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6 Astra · OpenRouter",
+        "model": "openrouter/openai/gpt-6-astra[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "openai/gpt-6-astra:batch · OpenRouter",
+        "model": "openrouter/openai/gpt-6-astra:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6 Astra Pro · OpenRouter",
+        "model": "openrouter/openai/gpt-6-astra-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT 6 Astra Pro · OpenRouter",
+        "model": "openrouter/openai/gpt-6-astra-pro:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.8 Max 0902 · OpenRouter",
+        "model": "openrouter/qwen/qwen3.8-max-0902[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "qwen/qwen3.8-max-0902:batch · OpenRouter",
+        "model": "openrouter/qwen/qwen3.8-max-0902:batch"
+      },
+      {
+        "description": "via magpie",
+        "label": "Muse Spark 1.3 · OpenRouter",
+        "model": "openrouter/meta/muse-spark-1.3[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 3.8 Flash · OpenRouter",
+        "model": "openrouter/google/gemini-3.8-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "google/gemini-3.8-flash:batch · OpenRouter",
+        "model": "openrouter/google/gemini-3.8-flash:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "anthropic/claude-fable-5.1:batch · OpenRouter",
+        "model": "openrouter/anthropic/claude-fable-5-1:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Granite 4.2 8B · OpenRouter",
+        "model": "openrouter/ibm-granite/granite-4.2-8b"
+      },
+      {
+        "description": "via magpie",
+        "label": "Hy4 preview · OpenRouter",
+        "model": "openrouter/tencent/hy4-preview[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM Flash Latest · OpenRouter",
+        "model": "openrouter/~z-ai/glm-flash-latest[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.8 Flash · OpenRouter",
+        "model": "openrouter/qwen/qwen3.8-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5.3-Flash · OpenRouter",
+        "model": "openrouter/z-ai/glm-5.3-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "z-ai/glm-5.3-flash:batch · OpenRouter",
+        "model": "openrouter/z-ai/glm-5.3-flash:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek V4 Flash Vision Exp · OpenRouter",
+        "model": "openrouter/deepseek/deepseek-v4-flash-vision-exp[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Hy-MT2-1.8B · OpenRouter",
+        "model": "openrouter/tencent/hy-mt2-1.8b"
+      },
+      {
+        "description": "via magpie",
+        "label": "Hy-MT2-30B-A3B · OpenRouter",
+        "model": "openrouter/tencent/hy-mt2-30b-a3b"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM Latest · OpenRouter",
+        "model": "openrouter/~z-ai/glm-latest[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Hy-MT2-7B · OpenRouter",
+        "model": "openrouter/tencent/hy-mt2-7b"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5.3 · OpenRouter",
+        "model": "openrouter/z-ai/glm-5.3[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "z-ai/glm-5.3:batch · OpenRouter",
+        "model": "openrouter/z-ai/glm-5.3:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.8 27B · OpenRouter",
+        "model": "openrouter/qwen/qwen3.8-27b[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "qwen/qwen3.8-27b:batch · OpenRouter",
+        "model": "openrouter/qwen/qwen3.8-27b:batch"
+      },
+      {
+        "description": "via magpie",
+        "label": "dots-studio/dots-3-note-preview:free · OpenRouter",
+        "model": "openrouter/dots-studio/dots-3-note-preview:free"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 3.7 Flash · OpenRouter",
+        "model": "openrouter/google/gemini-3.7-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "google/gemini-3.7-flash:batch · OpenRouter",
+        "model": "openrouter/google/gemini-3.7-flash:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Seed 2.1 Turbo · OpenRouter",
+        "model": "openrouter/bytedance-seed/seed-2-1-turbo"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.8 2.4T A95B · OpenRouter",
+        "model": "openrouter/qwen/qwen3.8-2.4t-a95b[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Seed 2.0 Code · OpenRouter",
+        "model": "openrouter/bytedance-seed/seed-2.0-code"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek V4 Pro 0813 · OpenRouter",
+        "model": "openrouter/deepseek/deepseek-v4-pro-0813[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Grok 4.6 · OpenRouter",
+        "model": "openrouter/x-ai/grok-4.6"
+      },
+      {
+        "description": "via magpie",
+        "label": "x-ai/grok-4.6:batch · OpenRouter",
+        "model": "openrouter/x-ai/grok-4.6:batch"
+      },
+      {
+        "description": "via magpie",
+        "label": "LFM2.5 2.6B · OpenRouter",
+        "model": "openrouter/liquid/lfm-2.5-2.6b:free"
+      },
+      {
+        "description": "via magpie",
+        "label": "Nemotron 3.5 Lightning 30B A3B · OpenRouter",
+        "model": "openrouter/nvidia/nemotron-3.5-lightning"
+      },
+      {
+        "description": "via magpie",
+        "label": "Nemotron 3.5 Lightning (free) · OpenRouter",
+        "model": "openrouter/nvidia/nemotron-3.5-lightning:free[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Solar Pro 4 · OpenRouter",
+        "model": "openrouter/upstage/solar-pro4"
+      },
+      {
+        "description": "via magpie",
+        "label": "Muse Glimmer 30B · OpenRouter",
+        "model": "openrouter/meta/muse-glimmer-30b"
+      },
+      {
+        "description": "via magpie",
+        "label": "meta/muse-glimmer-30b:batch · OpenRouter",
+        "model": "openrouter/meta/muse-glimmer-30b:batch"
+      },
+      {
+        "description": "via magpie",
+        "label": "Ling 3.0 Tiny · OpenRouter",
+        "model": "openrouter/inclusionai/ling-3.0-tiny"
+      },
+      {
+        "description": "via magpie",
+        "label": "Muse Spark 1.2 · OpenRouter",
+        "model": "openrouter/meta/muse-spark-1.2[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek V4 Flash Latest · OpenRouter",
+        "model": "openrouter/~deepseek/deepseek-v4-flash-latest[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek V4 Flash 0731 · OpenRouter",
+        "model": "openrouter/deepseek/deepseek-v4-flash-0731[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "deepseek/deepseek-v4-flash-0731:batch · OpenRouter",
+        "model": "openrouter/deepseek/deepseek-v4-flash-0731:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Inkling Small · OpenRouter",
+        "model": "openrouter/thinkingmachines/inkling-small"
+      },
+      {
+        "description": "via magpie",
+        "label": "thinkingmachines/inkling-small:batch · OpenRouter",
+        "model": "openrouter/thinkingmachines/inkling-small:batch"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.7 Flash · OpenRouter",
+        "model": "openrouter/qwen/qwen3.7-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 5 · OpenRouter",
+        "model": "openrouter/anthropic/claude-opus-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "anthropic/claude-opus-5:batch · OpenRouter",
+        "model": "openrouter/anthropic/claude-opus-5:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Ling 3.0 Flash · OpenRouter",
+        "model": "openrouter/inclusionai/ling-3.0-flash"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 3.6 Flash · OpenRouter",
+        "model": "openrouter/google/gemini-3.6-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "google/gemini-3.6-flash:batch · OpenRouter",
+        "model": "openrouter/google/gemini-3.6-flash:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 3.5 Flash Lite · OpenRouter",
+        "model": "openrouter/google/gemini-3.5-flash-lite[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "google/gemini-3.5-flash-lite:batch · OpenRouter",
+        "model": "openrouter/google/gemini-3.5-flash-lite:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "LongCat-2.0 · OpenRouter",
+        "model": "openrouter/meituan/longcat-2.0[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Inkling · OpenRouter",
+        "model": "openrouter/thinkingmachines/inkling"
+      },
+      {
+        "description": "via magpie",
+        "label": "Kimi K3 · OpenRouter",
+        "model": "openrouter/moonshotai/kimi-k3[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "moonshotai/kimi-k3:batch · OpenRouter",
+        "model": "openrouter/moonshotai/kimi-k3:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Muse Spark 1.1 · OpenRouter",
+        "model": "openrouter/meta/muse-spark-1.1[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.6 Luna Pro · OpenRouter",
+        "model": "openrouter/openai/gpt-5.6-luna-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "openai/gpt-5.6-luna-pro:batch · OpenRouter",
+        "model": "openrouter/openai/gpt-5.6-luna-pro:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.6 Luna · OpenRouter",
+        "model": "openrouter/openai/gpt-5.6-luna[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "openai/gpt-5.6-luna:batch · OpenRouter",
+        "model": "openrouter/openai/gpt-5.6-luna:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.6 Terra Pro · OpenRouter",
+        "model": "openrouter/openai/gpt-5.6-terra-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "openai/gpt-5.6-terra-pro:batch · OpenRouter",
+        "model": "openrouter/openai/gpt-5.6-terra-pro:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.6 Terra · OpenRouter",
+        "model": "openrouter/openai/gpt-5.6-terra[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "openai/gpt-5.6-terra:batch · OpenRouter",
+        "model": "openrouter/openai/gpt-5.6-terra:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.6 Sol Pro · OpenRouter",
+        "model": "openrouter/openai/gpt-5.6-sol-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "openai/gpt-5.6-sol-pro:batch · OpenRouter",
+        "model": "openrouter/openai/gpt-5.6-sol-pro:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.6 Sol · OpenRouter",
+        "model": "openrouter/openai/gpt-5.6-sol[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "openai/gpt-5.6-sol:batch · OpenRouter",
+        "model": "openrouter/openai/gpt-5.6-sol:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Grok 4.5 · OpenRouter",
+        "model": "openrouter/x-ai/grok-4.5"
+      },
+      {
+        "description": "via magpie",
+        "label": "Grok Latest · OpenRouter",
+        "model": "openrouter/~x-ai/grok-latest"
+      },
+      {
+        "description": "via magpie",
+        "label": "Aion-3.0-Mini · OpenRouter",
+        "model": "openrouter/aion-labs/aion-3.0-mini"
+      },
+      {
+        "description": "via magpie",
+        "label": "Aion-3.0 · OpenRouter",
+        "model": "openrouter/aion-labs/aion-3.0"
+      },
+      {
+        "description": "via magpie",
+        "label": "Hy3 · OpenRouter",
+        "model": "openrouter/tencent/hy3"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Sonnet 5 · OpenRouter",
+        "model": "openrouter/anthropic/claude-sonnet-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Fugu Ultra · OpenRouter",
+        "model": "openrouter/sakana/fugu-ultra[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "cohere/north-mini-code:free · OpenRouter",
+        "model": "openrouter/cohere/north-mini-code:free"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5.2 · OpenRouter",
+        "model": "openrouter/z-ai/glm-5.2[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "z-ai/glm-5.2:batch · OpenRouter",
+        "model": "openrouter/z-ai/glm-5.2:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Kimi K2.7 Code · OpenRouter",
+        "model": "openrouter/moonshotai/kimi-k2.7-code"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Fable Latest · OpenRouter",
+        "model": "openrouter/~anthropic/claude-fable-latest[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Fable 5 · OpenRouter",
+        "model": "openrouter/anthropic/claude-fable-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Nemotron 3.5 Content Safety · OpenRouter",
+        "model": "openrouter/nvidia/nemotron-3.5-content-safety"
+      },
+      {
+        "description": "via magpie",
+        "label": "Nemotron 3 Ultra 550B A55B · OpenRouter",
+        "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b"
+      },
+      {
+        "description": "via magpie",
+        "label": "Nemotron 3 Ultra (free) · OpenRouter",
+        "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.7 Plus · OpenRouter",
+        "model": "openrouter/qwen/qwen3.7-plus[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "qwen/qwen3.7-plus:batch · OpenRouter",
+        "model": "openrouter/qwen/qwen3.7-plus:batch"
+      },
+      {
+        "description": "via magpie",
+        "label": "MiniMax-M3 · OpenRouter",
+        "model": "openrouter/minimax/minimax-m3[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "minimax/minimax-m3:batch · OpenRouter",
+        "model": "openrouter/minimax/minimax-m3:batch"
+      },
+      {
+        "description": "via magpie",
+        "label": "Step 3.7 Flash · OpenRouter",
+        "model": "openrouter/stepfun/step-3.7-flash"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 4.8 · OpenRouter",
+        "model": "openrouter/anthropic/claude-opus-4-8[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.7 Max · OpenRouter",
+        "model": "openrouter/qwen/qwen3.7-max[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Grok Build 0.1 · OpenRouter",
+        "model": "openrouter/x-ai/grok-build-0.1"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 3.5 Flash · OpenRouter",
+        "model": "openrouter/google/gemini-3.5-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "google/gemini-3.5-flash:batch · OpenRouter",
+        "model": "openrouter/google/gemini-3.5-flash:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Perceptron Mk1 · OpenRouter",
+        "model": "openrouter/perceptron/perceptron-mk1"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 3.1 Flash Lite · OpenRouter",
+        "model": "openrouter/google/gemini-3.1-flash-lite[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "google/gemini-3.1-flash-lite:batch · OpenRouter",
+        "model": "openrouter/google/gemini-3.1-flash-lite:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT Chat Latest · OpenRouter",
+        "model": "openrouter/openai/gpt-chat-latest"
+      },
+      {
+        "description": "via magpie",
+        "label": "Grok 4.3 · OpenRouter",
+        "model": "openrouter/x-ai/grok-4.3[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "x-ai/grok-4.3:batch · OpenRouter",
+        "model": "openrouter/x-ai/grok-4.3:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Mistral Medium 3.5 · OpenRouter",
+        "model": "openrouter/mistralai/mistral-medium-3-5"
+      },
+      {
+        "description": "via magpie",
+        "label": "mistralai/mistral-medium-3-5:batch · OpenRouter",
+        "model": "openrouter/mistralai/mistral-medium-3-5:batch"
+      },
+      {
+        "description": "via magpie",
+        "label": "Nemotron 3 Nano Omni (free) · OpenRouter",
+        "model": "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Haiku Latest · OpenRouter",
+        "model": "openrouter/~anthropic/claude-haiku-latest[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT Mini Latest · OpenRouter",
+        "model": "openrouter/~openai/gpt-mini-latest"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini Pro Latest · OpenRouter",
+        "model": "openrouter/~google/gemini-pro-latest[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Kimi Latest · OpenRouter",
+        "model": "openrouter/~moonshotai/kimi-latest[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini Flash Latest · OpenRouter",
+        "model": "openrouter/~google/gemini-flash-latest[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Sonnet Latest · OpenRouter",
+        "model": "openrouter/~anthropic/claude-sonnet-latest[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.5 Plus 2026-04-20 · OpenRouter",
+        "model": "openrouter/qwen/qwen3.5-plus-20260420[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.6 Flash · OpenRouter",
+        "model": "openrouter/qwen/qwen3.6-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.6 35B-A3B · OpenRouter",
+        "model": "openrouter/qwen/qwen3.6-35b-a3b"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.6 27B · OpenRouter",
+        "model": "openrouter/qwen/qwen3.6-27b"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.5 Pro · OpenRouter",
+        "model": "openrouter/openai/gpt-5.5-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.5 · OpenRouter",
+        "model": "openrouter/openai/gpt-5.5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek V4 Pro · OpenRouter",
+        "model": "openrouter/deepseek/deepseek-v4-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek V4 Flash · OpenRouter",
+        "model": "openrouter/deepseek/deepseek-v4-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Hy3 Preview · OpenRouter",
+        "model": "openrouter/tencent/hy3-preview"
+      },
+      {
+        "description": "via magpie",
+        "label": "MiMo-V2.5-Pro · OpenRouter",
+        "model": "openrouter/xiaomi/mimo-v2.5-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "MiMo-V2.5 · OpenRouter",
+        "model": "openrouter/xiaomi/mimo-v2.5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus Latest · OpenRouter",
+        "model": "openrouter/~anthropic/claude-opus-latest[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Kimi K2.6 · OpenRouter",
+        "model": "openrouter/moonshotai/kimi-k2.6"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 4.7 · OpenRouter",
+        "model": "openrouter/anthropic/claude-opus-4-7[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5.1 · OpenRouter",
+        "model": "openrouter/z-ai/glm-5.1"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemma 4 26B A4B IT · OpenRouter",
+        "model": "openrouter/google/gemma-4-26b-a4b-it"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemma 4 26B A4B  (free) · OpenRouter",
+        "model": "openrouter/google/gemma-4-26b-a4b-it:free"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemma 4 31B IT · OpenRouter",
+        "model": "openrouter/google/gemma-4-31b-it"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemma 4 31B (free) · OpenRouter",
+        "model": "openrouter/google/gemma-4-31b-it:free"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.6 Plus · OpenRouter",
+        "model": "openrouter/qwen/qwen3.6-plus[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5V-Turbo · OpenRouter",
+        "model": "openrouter/z-ai/glm-5v-turbo"
+      },
+      {
+        "description": "via magpie",
+        "label": "Grok 4.20 Multi-Agent · OpenRouter",
+        "model": "openrouter/x-ai/grok-4.20-multi-agent[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Grok 4.20 · OpenRouter",
+        "model": "openrouter/x-ai/grok-4.20[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Lyria 3 Pro Preview · OpenRouter",
+        "model": "openrouter/google/lyria-3-pro-preview[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Lyria 3 Clip Preview · OpenRouter",
+        "model": "openrouter/google/lyria-3-clip-preview[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Reka Edge · OpenRouter",
+        "model": "openrouter/rekaai/reka-edge"
+      },
+      {
+        "description": "via magpie",
+        "label": "MiniMax-M2.7 · OpenRouter",
+        "model": "openrouter/minimax/minimax-m2.7"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.4 nano · OpenRouter",
+        "model": "openrouter/openai/gpt-5.4-nano"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.4 mini · OpenRouter",
+        "model": "openrouter/openai/gpt-5.4-mini"
+      },
+      {
+        "description": "via magpie",
+        "label": "Mistral Small 4 · OpenRouter",
+        "model": "openrouter/mistralai/mistral-small-2603"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5-Turbo · OpenRouter",
+        "model": "openrouter/z-ai/glm-5-turbo"
+      },
+      {
+        "description": "via magpie",
+        "label": "Nemotron 3 Super 120B A12B · OpenRouter",
+        "model": "openrouter/nvidia/nemotron-3-super-120b-a12b[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Seed 2.0 Lite · OpenRouter",
+        "model": "openrouter/bytedance-seed/seed-2.0-lite"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.5 9B · OpenRouter",
+        "model": "openrouter/qwen/qwen3.5-9b"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.4 Pro · OpenRouter",
+        "model": "openrouter/openai/gpt-5.4-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.4 · OpenRouter",
+        "model": "openrouter/openai/gpt-5.4[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 3.1 Flash Lite Preview · OpenRouter",
+        "model": "openrouter/google/gemini-3.1-flash-lite-preview[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Seed 2.0 Mini · OpenRouter",
+        "model": "openrouter/bytedance-seed/seed-2.0-mini"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.5 35B-A3B · OpenRouter",
+        "model": "openrouter/qwen/qwen3.5-35b-a3b"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.5 27B · OpenRouter",
+        "model": "openrouter/qwen/qwen3.5-27b"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.5 122B-A10B · OpenRouter",
+        "model": "openrouter/qwen/qwen3.5-122b-a10b"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.5-Flash · OpenRouter",
+        "model": "openrouter/qwen/qwen3.5-flash-02-23[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 3.1 Pro Preview Custom Tools · OpenRouter",
+        "model": "openrouter/google/gemini-3.1-pro-preview-customtools[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.3 Codex · OpenRouter",
+        "model": "openrouter/openai/gpt-5.3-codex"
+      },
+      {
+        "description": "via magpie",
+        "label": "Aion-2.0 · OpenRouter",
+        "model": "openrouter/aion-labs/aion-2.0"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 3.1 Pro Preview · OpenRouter",
+        "model": "openrouter/google/gemini-3.1-pro-preview[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "google/gemini-3.1-pro-preview:batch · OpenRouter",
+        "model": "openrouter/google/gemini-3.1-pro-preview:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Sonnet 4.6 · OpenRouter",
+        "model": "openrouter/anthropic/claude-sonnet-4-6[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.5 Plus 2026-02-15 · OpenRouter",
+        "model": "openrouter/qwen/qwen3.5-plus-02-15[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.5 397B-A17B · OpenRouter",
+        "model": "openrouter/qwen/qwen3.5-397b-a17b"
+      },
+      {
+        "description": "via magpie",
+        "label": "MiniMax-M2.5 · OpenRouter",
+        "model": "openrouter/minimax/minimax-m2.5"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5 · OpenRouter",
+        "model": "openrouter/z-ai/glm-5"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 4.6 · OpenRouter",
+        "model": "openrouter/anthropic/claude-opus-4-6[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3 Coder Next · OpenRouter",
+        "model": "openrouter/qwen/qwen3-coder-next"
+      },
+      {
+        "description": "via magpie",
+        "label": "Step 3.5 Flash · OpenRouter",
+        "model": "openrouter/stepfun/step-3.5-flash"
+      },
+      {
+        "description": "via magpie",
+        "label": "Kimi K2.5 · OpenRouter",
+        "model": "openrouter/moonshotai/kimi-k2.5"
+      },
+      {
+        "description": "via magpie",
+        "label": "Palmyra X5 · OpenRouter",
+        "model": "openrouter/writer/palmyra-x5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-4.7-Flash · OpenRouter",
+        "model": "openrouter/z-ai/glm-4.7-flash"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.2 Codex · OpenRouter",
+        "model": "openrouter/openai/gpt-5.2-codex"
+      },
+      {
+        "description": "via magpie",
+        "label": "bytedance-seed/seed-1.6-flash · OpenRouter",
+        "model": "openrouter/bytedance-seed/seed-1.6-flash"
+      },
+      {
+        "description": "via magpie",
+        "label": "bytedance-seed/seed-1.6 · OpenRouter",
+        "model": "openrouter/bytedance-seed/seed-1.6"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-4.7 · OpenRouter",
+        "model": "openrouter/z-ai/glm-4.7"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 3 Flash Preview · OpenRouter",
+        "model": "openrouter/google/gemini-3-flash-preview[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "google/gemini-3-flash-preview:batch · OpenRouter",
+        "model": "openrouter/google/gemini-3-flash-preview:batch[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Nemotron 3 Nano 30B A3B · OpenRouter",
+        "model": "openrouter/nvidia/nemotron-3-nano-30b-a3b"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.2 Pro · OpenRouter",
+        "model": "openrouter/openai/gpt-5.2-pro"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.2 · OpenRouter",
+        "model": "openrouter/openai/gpt-5.2"
+      },
+      {
+        "description": "via magpie",
+        "label": "Devstral 2 · OpenRouter",
+        "model": "openrouter/mistralai/devstral-2512"
+      },
+      {
+        "description": "via magpie",
+        "label": "Relace Search · OpenRouter",
+        "model": "openrouter/relace/relace-search"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-4.6V · OpenRouter",
+        "model": "openrouter/z-ai/glm-4.6v"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.1 Codex Max · OpenRouter",
+        "model": "openrouter/openai/gpt-5.1-codex-max"
+      },
+      {
+        "description": "via magpie",
+        "label": "Nova 2 Lite · OpenRouter",
+        "model": "openrouter/amazon/nova-2-lite-v1[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Ministral 3 14B 2512 · OpenRouter",
+        "model": "openrouter/mistralai/ministral-14b-2512"
+      },
+      {
+        "description": "via magpie",
+        "label": "Ministral 3 8B 2512 · OpenRouter",
+        "model": "openrouter/mistralai/ministral-8b-2512"
+      },
+      {
+        "description": "via magpie",
+        "label": "Ministral 3 3B 2512 · OpenRouter",
+        "model": "openrouter/mistralai/ministral-3b-2512"
+      },
+      {
+        "description": "via magpie",
+        "label": "Mistral Large 3 · OpenRouter",
+        "model": "openrouter/mistralai/mistral-large-2512"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek V3.2 · OpenRouter",
+        "model": "openrouter/deepseek/deepseek-v3.2"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 4.5 (latest) · OpenRouter",
+        "model": "openrouter/anthropic/claude-opus-4-5"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.1 · OpenRouter",
+        "model": "openrouter/openai/gpt-5.1"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.1 Codex · OpenRouter",
+        "model": "openrouter/openai/gpt-5.1-codex"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.1 Codex mini · OpenRouter",
+        "model": "openrouter/openai/gpt-5.1-codex-mini"
+      },
+      {
+        "description": "via magpie",
+        "label": "Kimi K2 Thinking · OpenRouter",
+        "model": "openrouter/moonshotai/kimi-k2-thinking"
+      },
+      {
+        "description": "via magpie",
+        "label": "Nova Premier 1.0 · OpenRouter",
+        "model": "openrouter/amazon/nova-premier-v1[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Sonar Pro Search · OpenRouter",
+        "model": "openrouter/perplexity/sonar-pro-search"
+      },
+      {
+        "description": "via magpie",
+        "label": "Voxtral Small 24B 2507 · OpenRouter",
+        "model": "openrouter/mistralai/voxtral-small-24b-2507"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT OSS Safeguard 20B · OpenRouter",
+        "model": "openrouter/openai/gpt-oss-safeguard-20b"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Haiku 4.5 (latest) · OpenRouter",
+        "model": "openrouter/anthropic/claude-haiku-4-5"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3 VL 8B Instruct · OpenRouter",
+        "model": "openrouter/qwen/qwen3-vl-8b-instruct"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3-Vl 30b A3b Thinking · OpenRouter",
+        "model": "openrouter/qwen/qwen3-vl-30b-a3b-thinking"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3 VL 30B A3B Instruct · OpenRouter",
+        "model": "openrouter/qwen/qwen3-vl-30b-a3b-instruct"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5 Pro · OpenRouter",
+        "model": "openrouter/openai/gpt-5-pro"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-4.6 · OpenRouter",
+        "model": "openrouter/z-ai/glm-4.6"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Sonnet 4.5 (latest) · OpenRouter",
+        "model": "openrouter/anthropic/claude-sonnet-4-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek V3.2 Exp · OpenRouter",
+        "model": "openrouter/deepseek/deepseek-v3.2-exp"
+      },
+      {
+        "description": "via magpie",
+        "label": "Cydonia 24B V4.1 · OpenRouter",
+        "model": "openrouter/thedrummer/cydonia-24b-v4.1"
+      },
+      {
+        "description": "via magpie",
+        "label": "Relace Apply 3 · OpenRouter",
+        "model": "openrouter/relace/relace-apply-3"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3 VL 235B A22B Instruct · OpenRouter",
+        "model": "openrouter/qwen/qwen3-vl-235b-a22b-instruct"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek V3.1 Terminus · OpenRouter",
+        "model": "openrouter/deepseek/deepseek-v3.1-terminus"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3 Coder Flash · OpenRouter",
+        "model": "openrouter/qwen/qwen3-coder-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3-Next 80B-A3B Instruct · OpenRouter",
+        "model": "openrouter/qwen/qwen3-next-80b-a3b-instruct"
+      },
+      {
+        "description": "via magpie",
+        "label": "Kimi K2 0905 · OpenRouter",
+        "model": "openrouter/moonshotai/kimi-k2-0905"
+      },
+      {
+        "description": "via magpie",
+        "label": "Hermes 4 405B · OpenRouter",
+        "model": "openrouter/nousresearch/hermes-4-405b"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek V3.1 · OpenRouter",
+        "model": "openrouter/deepseek/deepseek-chat-v3.1"
+      },
+      {
+        "description": "via magpie",
+        "label": "Mistral Medium 3.1 · OpenRouter",
+        "model": "openrouter/mistralai/mistral-medium-3.1"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-4.5V · OpenRouter",
+        "model": "openrouter/z-ai/glm-4.5v"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5 · OpenRouter",
+        "model": "openrouter/openai/gpt-5"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5 Mini · OpenRouter",
+        "model": "openrouter/openai/gpt-5-mini"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5 Nano · OpenRouter",
+        "model": "openrouter/openai/gpt-5-nano"
+      },
+      {
+        "description": "via magpie",
+        "label": "openai/gpt-5-nano:batch · OpenRouter",
+        "model": "openrouter/openai/gpt-5-nano:batch"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT OSS 120B · OpenRouter",
+        "model": "openrouter/openai/gpt-oss-120b"
+      },
+      {
+        "description": "via magpie",
+        "label": "openai/gpt-oss-120b:batch · OpenRouter",
+        "model": "openrouter/openai/gpt-oss-120b:batch"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT OSS 20B · OpenRouter",
+        "model": "openrouter/openai/gpt-oss-20b"
+      },
+      {
+        "description": "via magpie",
+        "label": "openai/gpt-oss-20b:batch · OpenRouter",
+        "model": "openrouter/openai/gpt-oss-20b:batch"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 4.1 (latest) · OpenRouter",
+        "model": "openrouter/anthropic/claude-opus-4-1"
+      },
+      {
+        "description": "via magpie",
+        "label": "Codestral 25.08 · OpenRouter",
+        "model": "openrouter/mistralai/codestral-2508"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3-Coder 30B-A3B Instruct · OpenRouter",
+        "model": "openrouter/qwen/qwen3-coder-30b-a3b-instruct"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3 30B-A3B Instruct 2507 · OpenRouter",
+        "model": "openrouter/qwen/qwen3-30b-a3b-instruct-2507"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-4.5 · OpenRouter",
+        "model": "openrouter/z-ai/glm-4.5"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-4.5-Air · OpenRouter",
+        "model": "openrouter/z-ai/glm-4.5-air"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3 235B-A22B Thinking 2507 · OpenRouter",
+        "model": "openrouter/qwen/qwen3-235b-a22b-thinking-2507"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3 Coder 480B A35B · OpenRouter",
+        "model": "openrouter/qwen/qwen3-coder"
+      },
+      {
+        "description": "via magpie",
+        "label": "UI-TARS 7B  · OpenRouter",
+        "model": "openrouter/bytedance/ui-tars-1.5-7b"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 2.5 Flash-Lite · OpenRouter",
+        "model": "openrouter/google/gemini-2.5-flash-lite[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3 235B A22B Instruct 2507 · OpenRouter",
+        "model": "openrouter/qwen/qwen3-235b-a22b-2507"
+      },
+      {
+        "description": "via magpie",
+        "label": "Kimi K2 · OpenRouter",
+        "model": "openrouter/moonshotai/kimi-k2"
+      },
+      {
+        "description": "via magpie",
+        "label": "Uncensored · OpenRouter",
+        "model": "openrouter/cognitivecomputations/dolphin-mistral-24b-venice-edition"
+      },
+      {
+        "description": "via magpie",
+        "label": "tencent/hunyuan-a13b-instruct · OpenRouter",
+        "model": "openrouter/tencent/hunyuan-a13b-instruct"
+      },
+      {
+        "description": "via magpie",
+        "label": "Morph V3 Large · OpenRouter",
+        "model": "openrouter/morph/morph-v3-large"
+      },
+      {
+        "description": "via magpie",
+        "label": "morph/morph-v3-large:batch · OpenRouter",
+        "model": "openrouter/morph/morph-v3-large:batch"
+      },
+      {
+        "description": "via magpie",
+        "label": "Morph V3 Fast · OpenRouter",
+        "model": "openrouter/morph/morph-v3-fast"
+      },
+      {
+        "description": "via magpie",
+        "label": "morph/morph-v3-fast:batch · OpenRouter",
+        "model": "openrouter/morph/morph-v3-fast:batch"
+      },
+      {
+        "description": "via magpie",
+        "label": "Mistral Small 3.2 24B · OpenRouter",
+        "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 2.5 Flash · OpenRouter",
+        "model": "openrouter/google/gemini-2.5-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 2.5 Pro · OpenRouter",
+        "model": "openrouter/google/gemini-2.5-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "o3-pro · OpenRouter",
+        "model": "openrouter/openai/o3-pro"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 2.5 Pro Preview 06-05 · OpenRouter",
+        "model": "openrouter/google/gemini-2.5-pro-preview[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek R1 0528 · OpenRouter",
+        "model": "openrouter/deepseek/deepseek-r1-0528"
+      },
+      {
+        "description": "via magpie",
+        "label": "Mistral Medium 3 · OpenRouter",
+        "model": "openrouter/mistralai/mistral-medium-3"
+      },
+      {
+        "description": "via magpie",
+        "label": "Llama Guard 4 12B · OpenRouter",
+        "model": "openrouter/meta-llama/llama-guard-4-12b"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3 30B A3B · OpenRouter",
+        "model": "openrouter/qwen/qwen3-30b-a3b"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3 14B · OpenRouter",
+        "model": "openrouter/qwen/qwen3-14b"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3 32B · OpenRouter",
+        "model": "openrouter/qwen/qwen3-32b"
+      },
+      {
+        "description": "via magpie",
+        "label": "o3 · OpenRouter",
+        "model": "openrouter/openai/o3"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-4.1 · OpenRouter",
+        "model": "openrouter/openai/gpt-4.1[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-4.1 mini · OpenRouter",
+        "model": "openrouter/openai/gpt-4.1-mini[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-4.1 nano · OpenRouter",
+        "model": "openrouter/openai/gpt-4.1-nano[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Llama 4 Maverick · OpenRouter",
+        "model": "openrouter/meta-llama/llama-4-maverick"
+      },
+      {
+        "description": "via magpie",
+        "label": "Llama 4 Scout · OpenRouter",
+        "model": "openrouter/meta-llama/llama-4-scout"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek V3 0324 · OpenRouter",
+        "model": "openrouter/deepseek/deepseek-chat-v3-0324"
+      },
+      {
+        "description": "via magpie",
+        "label": "Mistral Small 3.1 24B · OpenRouter",
+        "model": "openrouter/mistralai/mistral-small-3.1-24b-instruct"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemma 3 4B IT · OpenRouter",
+        "model": "openrouter/google/gemma-3-4b-it"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemma 3 12B IT · OpenRouter",
+        "model": "openrouter/google/gemma-3-12b-it"
+      },
+      {
+        "description": "via magpie",
+        "label": "Command A · OpenRouter",
+        "model": "openrouter/cohere/command-a"
+      },
+      {
+        "description": "via magpie",
+        "label": "Reka Flash 3 · OpenRouter",
+        "model": "openrouter/rekaai/reka-flash-3"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemma 3 27B IT · OpenRouter",
+        "model": "openrouter/google/gemma-3-27b-it"
+      },
+      {
+        "description": "via magpie",
+        "label": "Skyfall 36B V2 · OpenRouter",
+        "model": "openrouter/thedrummer/skyfall-36b-v2"
+      },
+      {
+        "description": "via magpie",
+        "label": "Sonar Reasoning Pro · OpenRouter",
+        "model": "openrouter/perplexity/sonar-reasoning-pro"
+      },
+      {
+        "description": "via magpie",
+        "label": "Sonar Pro · OpenRouter",
+        "model": "openrouter/perplexity/sonar-pro"
+      },
+      {
+        "description": "via magpie",
+        "label": "Saba · OpenRouter",
+        "model": "openrouter/mistralai/mistral-saba"
+      },
+      {
+        "description": "via magpie",
+        "label": "Aion-RP 1.0 (8B) · OpenRouter",
+        "model": "openrouter/aion-labs/aion-rp-llama-3.1-8b"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen2.5-VL 72B Instruct · OpenRouter",
+        "model": "openrouter/qwen/qwen2.5-vl-72b-instruct"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen Plus · OpenRouter",
+        "model": "openrouter/qwen/qwen-plus[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Mistral Small 3 · OpenRouter",
+        "model": "openrouter/mistralai/mistral-small-24b-instruct-2501"
+      },
+      {
+        "description": "via magpie",
+        "label": "Sonar · OpenRouter",
+        "model": "openrouter/perplexity/sonar"
+      },
+      {
+        "description": "via magpie",
+        "label": "Phi 4 · OpenRouter",
+        "model": "openrouter/microsoft/phi-4"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek Chat · OpenRouter",
+        "model": "openrouter/deepseek/deepseek-chat"
+      },
+      {
+        "description": "via magpie",
+        "label": "Command R7B · OpenRouter",
+        "model": "openrouter/cohere/command-r7b-12-2024"
+      },
+      {
+        "description": "via magpie",
+        "label": "Llama-3.3-70B-Instruct · OpenRouter",
+        "model": "openrouter/meta-llama/llama-3.3-70b-instruct"
+      },
+      {
+        "description": "via magpie",
+        "label": "Nova Lite 1.0 · OpenRouter",
+        "model": "openrouter/amazon/nova-lite-v1"
+      },
+      {
+        "description": "via magpie",
+        "label": "Nova Micro 1.0 · OpenRouter",
+        "model": "openrouter/amazon/nova-micro-v1"
+      },
+      {
+        "description": "via magpie",
+        "label": "Nova Pro 1.0 · OpenRouter",
+        "model": "openrouter/amazon/nova-pro-v1"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-4o (2024-11-20) · OpenRouter",
+        "model": "openrouter/openai/gpt-4o-2024-11-20"
+      },
+      {
+        "description": "via magpie",
+        "label": "Mistral Large 2407 · OpenRouter",
+        "model": "openrouter/mistralai/mistral-large-2407"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen2.5 Coder 32B Instruct · OpenRouter",
+        "model": "openrouter/qwen/qwen-2.5-coder-32b-instruct"
+      },
+      {
+        "description": "via magpie",
+        "label": "UnslopNemo 12B · OpenRouter",
+        "model": "openrouter/thedrummer/unslopnemo-12b[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Magnum v4 72B · OpenRouter",
+        "model": "openrouter/anthracite-org/magnum-v4-72b"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen2.5 7B Instruct · OpenRouter",
+        "model": "openrouter/qwen/qwen-2.5-7b-instruct"
+      },
+      {
+        "description": "via magpie",
+        "label": "Llama 3.2 1B Instruct · OpenRouter",
+        "model": "openrouter/meta-llama/llama-3.2-1b-instruct"
+      },
+      {
+        "description": "via magpie",
+        "label": "Llama 3.2 3B Instruct · OpenRouter",
+        "model": "openrouter/meta-llama/llama-3.2-3b-instruct"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen2.5 72B Instruct · OpenRouter",
+        "model": "openrouter/qwen/qwen-2.5-72b-instruct"
+      },
+      {
+        "description": "via magpie",
+        "label": "Command R · OpenRouter",
+        "model": "openrouter/cohere/command-r-08-2024"
+      },
+      {
+        "description": "via magpie",
+        "label": "Command R+ · OpenRouter",
+        "model": "openrouter/cohere/command-r-plus-08-2024"
+      },
+      {
+        "description": "via magpie",
+        "label": "Llama 3.1 Euryale 70B v2.2 · OpenRouter",
+        "model": "openrouter/sao10k/l3.1-euryale-70b"
+      },
+      {
+        "description": "via magpie",
+        "label": "Llama 3 8B Lunaris · OpenRouter",
+        "model": "openrouter/sao10k/l3-lunaris-8b"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-4o (2024-08-06) · OpenRouter",
+        "model": "openrouter/openai/gpt-4o-2024-08-06"
+      },
+      {
+        "description": "via magpie",
+        "label": "Llama-3.1-70B-Instruct · OpenRouter",
+        "model": "openrouter/meta-llama/llama-3.1-70b-instruct"
+      },
+      {
+        "description": "via magpie",
+        "label": "Llama-3.1-8B-Instruct · OpenRouter",
+        "model": "openrouter/meta-llama/llama-3.1-8b-instruct"
+      },
+      {
+        "description": "via magpie",
+        "label": "Mistral Nemo · OpenRouter",
+        "model": "openrouter/mistralai/mistral-nemo"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-4o mini · OpenRouter",
+        "model": "openrouter/openai/gpt-4o-mini"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-4o-mini (2024-07-18) · OpenRouter",
+        "model": "openrouter/openai/gpt-4o-mini-2024-07-18"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemma 2 27B · OpenRouter",
+        "model": "openrouter/google/gemma-2-27b-it"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-4o · OpenRouter",
+        "model": "openrouter/openai/gpt-4o"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-4o (2024-05-13) · OpenRouter",
+        "model": "openrouter/openai/gpt-4o-2024-05-13"
+      },
+      {
+        "description": "via magpie",
+        "label": "Mixtral 8x22B Instruct · OpenRouter",
+        "model": "openrouter/mistralai/mixtral-8x22b-instruct"
+      },
+      {
+        "description": "via magpie",
+        "label": "Mistral Large · OpenRouter",
+        "model": "openrouter/mistralai/mistral-large"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-3.5 Turbo (older v0613) · OpenRouter",
+        "model": "openrouter/openai/gpt-3.5-turbo-0613"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-3.5 Turbo 16k · OpenRouter",
+        "model": "openrouter/openai/gpt-3.5-turbo-16k"
+      },
+      {
+        "description": "via magpie",
+        "label": "Weaver (alpha) · OpenRouter",
+        "model": "openrouter/mancer/weaver"
+      },
+      {
+        "description": "via magpie",
+        "label": "ReMM SLERP 13B · OpenRouter",
+        "model": "openrouter/undi95/remm-slerp-l2-13b"
+      },
+      {
+        "description": "via magpie",
+        "label": "MythoMax 13B · OpenRouter",
+        "model": "openrouter/gryphe/mythomax-l2-13b"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-4 · OpenRouter",
+        "model": "openrouter/openai/gpt-4"
+      },
+      {
+        "description": "via magpie",
+        "label": "Auto Router · OpenRouter",
+        "model": "openrouter/openrouter/auto[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Auto Code · OpenRouter",
+        "model": "openrouter/openrouter/auto-code[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "typesafe/jev-router · OpenRouter",
+        "model": "openrouter/typesafe/jev-router[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "nvidia/switchyard · OpenRouter",
+        "model": "openrouter/nvidia/switchyard[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Auto Router (Beta) · OpenRouter",
+        "model": "openrouter/openrouter/auto-beta[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Fusion · OpenRouter",
+        "model": "openrouter/openrouter/fusion[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Pareto Code Router · OpenRouter",
+        "model": "openrouter/openrouter/pareto-code[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Free Models Router · OpenRouter",
+        "model": "openrouter/openrouter/free"
+      },
+      {
+        "description": "via magpie",
+        "label": "Body Builder (beta) · OpenRouter",
+        "model": "openrouter/openrouter/bodybuilder"
+      },
+      {
+        "description": "via magpie",
+        "label": "Codex Auto Review · 鱼鱼连线 2",
+        "model": "yylx-2/codex-auto-review"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.6 Sol · 鱼鱼连线 2",
+        "model": "yylx-2/gpt-5.6-sol"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.6 Terra · 鱼鱼连线 2",
+        "model": "yylx-2/gpt-5.6-terra"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6 Astra · 鱼鱼连线 2",
+        "model": "yylx-2/gpt-6-astra"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6 Sol · 鱼鱼连线 2",
+        "model": "yylx-2/gpt-6-sol"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6.1 Sol · 鱼鱼连线 2",
+        "model": "yylx-2/gpt-6.1-sol"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6 Astra Healthcare · OpenAI Official",
+        "model": "openai/gpt-6-astra-healthcare"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6.1 Sol Healthcare · OpenAI Official",
+        "model": "openai/gpt-6.1-sol-healthcare"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6.2 Astra Healthcare · OpenAI Official",
+        "model": "openai/gpt-6.2-astra-healthcare"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6.2 Sol Healthcare · OpenAI Official",
+        "model": "openai/gpt-6.2-sol-healthcare"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6.2 Astra · OpenAI Official",
+        "model": "openai/gpt-6.2-astra"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6.2 Sol · OpenAI Official",
+        "model": "openai/gpt-6.2-sol"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6.1 Terra · OpenAI Official",
+        "model": "openai/gpt-6.1-terra"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6.1 Sol · OpenAI Official",
+        "model": "openai/gpt-6.1-sol"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6 Luna · OpenAI Official",
+        "model": "openai/gpt-6-luna"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6 Sol · OpenAI Official",
+        "model": "openai/gpt-6-sol"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6 Astra · OpenAI Official",
+        "model": "openai/gpt-6-astra"
+      },
+      {
+        "description": "via magpie",
+        "label": "Daybreak Blue · OpenAI Official",
+        "model": "openai/gpt-daybreak-blue-latest"
+      },
+      {
+        "description": "via magpie",
+        "label": "Daybreak Red · OpenAI Official",
+        "model": "openai/gpt-daybreak-red-latest"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.6 · OpenAI Official",
+        "model": "openai/gpt-5.6"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.6 Luna · OpenAI Official",
+        "model": "openai/gpt-5.6-luna"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.6 Sol · OpenAI Official",
+        "model": "openai/gpt-5.6-sol"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.6 Terra · OpenAI Official",
+        "model": "openai/gpt-5.6-terra"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.5 · OpenAI Official",
+        "model": "openai/gpt-5.5"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.5 Pro · OpenAI Official",
+        "model": "openai/gpt-5.5-pro"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.4 mini · OpenAI Official",
+        "model": "openai/gpt-5.4-mini"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.4 nano · OpenAI Official",
+        "model": "openai/gpt-5.4-nano"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.4 · OpenAI Official",
+        "model": "openai/gpt-5.4"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.4 Pro · OpenAI Official",
+        "model": "openai/gpt-5.4-pro"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.3 Codex · OpenAI Official",
+        "model": "openai/gpt-5.3-codex"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek V4 Flash · DeepSeek 2",
+        "model": "deepseek-2/deepseek-v4-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "K2.8 Preview · Kimi For Coding",
+        "model": "kimi-code-cn/kimi-for-coding[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "K2.7 Code Highspeed · Kimi For Coding",
+        "model": "kimi-code-cn/kimi-for-coding-highspeed"
+      },
+      {
+        "description": "via magpie",
+        "label": "K3 · Kimi For Coding",
+        "model": "kimi-code-cn/k3[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "K3-256k · Kimi For Coding",
+        "model": "kimi-code-cn/k3-256k"
+      },
+      {
+        "description": "via magpie",
+        "label": "K3.1 Pro · Kimi For Coding",
+        "model": "kimi-code-cn/k3.1-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "K3.1 Pro Highspeed 2x Usage Cost · Kimi For Coding",
+        "model": "kimi-code-cn/k3.1-pro-highspeed[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "opus[1m] · 127.0.0.1:15721",
+        "model": "127-0-0-1-15721/opus[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5.4 · ZCode",
+        "model": "zcode/GLM-5.4[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5.3 · ZCode",
+        "model": "zcode/GLM-5.3[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5.3-Flash · ZCode",
+        "model": "zcode/GLM-5.3-Flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5.2 · ZCode",
+        "model": "zcode/GLM-5.2[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5-Turbo · ZCode",
+        "model": "zcode/GLM-5-Turbo"
+      },
+      {
+        "description": "lizhewei1989@gmail.com · via magpie",
+        "label": "Gemini 3.1 Pro Preview · Gemini CLI",
+        "model": "gemini/gemini-3.1-pro-preview[1m]"
+      },
+      {
+        "description": "lizhewei1989@gmail.com · via magpie",
+        "label": "Gemini 3 Pro Preview · Gemini CLI",
+        "model": "gemini/gemini-3-pro-preview[1m]"
+      },
+      {
+        "description": "lizhewei1989@gmail.com · via magpie",
+        "label": "Gemini 3 Flash Preview · Gemini CLI",
+        "model": "gemini/gemini-3-flash-preview[1m]"
+      },
+      {
+        "description": "lizhewei1989@gmail.com · via magpie",
+        "label": "Gemini 3.8 Flash · Gemini CLI",
+        "model": "gemini/gemini-3.8-flash[1m]"
+      },
+      {
+        "description": "lizhewei1989@gmail.com · via magpie",
+        "label": "Gemini 3.5 Flash · Gemini CLI",
+        "model": "gemini/gemini-3.5-flash[1m]"
+      },
+      {
+        "description": "lizhewei1989@gmail.com · via magpie",
+        "label": "Gemini 3.5 Flash Lite · Gemini CLI",
+        "model": "gemini/gemini-3.5-flash-lite[1m]"
+      },
+      {
+        "description": "lizhewei1989@gmail.com · via magpie",
+        "label": "Gemini 3.1 Flash Lite · Gemini CLI",
+        "model": "gemini/gemini-3.1-flash-lite[1m]"
+      },
+      {
+        "description": "lizhewei1989@gmail.com · via magpie",
+        "label": "Gemini 2.5 Pro · Gemini CLI",
+        "model": "gemini/gemini-2.5-pro[1m]"
+      },
+      {
+        "description": "lizhewei1989@gmail.com · via magpie",
+        "label": "Gemini 2.5 Flash · Gemini CLI",
+        "model": "gemini/gemini-2.5-flash[1m]"
+      },
+      {
+        "description": "lizhewei1989@gmail.com · via magpie",
+        "label": "Gemini 2.5 Flash Lite · Gemini CLI",
+        "model": "gemini/gemini-2.5-flash-lite[1m]"
+      }
+    ]
   },
   "hooks": {
     "PostToolUse": [
       {
+        "matcher": "",
         "hooks": [
           {
+            "type": "command",
             "command": "C:/Users/Lzw/.bun/bin/bun.exe \"C:/Users/Lzw/.confirmo/hooks/confirmo-hook.js\"",
-            "timeout": 5,
-            "type": "command"
+            "timeout": 5
           }
-        ],
-        "matcher": ""
+        ]
       }
     ],
     "PreToolUse": [
       {
+        "matcher": "",
         "hooks": [
           {
+            "type": "command",
             "command": "C:/Users/Lzw/.bun/bin/bun.exe \"C:/Users/Lzw/.confirmo/hooks/confirmo-hook.js\"",
-            "timeout": 5,
-            "type": "command"
+            "timeout": 5
           }
-        ],
-        "matcher": ""
+        ]
       }
     ],
     "SessionEnd": [
       {
+        "matcher": "",
         "hooks": [
           {
+            "type": "command",
             "command": "C:/Users/Lzw/.bun/bin/bun.exe \"C:/Users/Lzw/.confirmo/hooks/confirmo-hook.js\"",
-            "timeout": 5,
-            "type": "command"
+            "timeout": 5
           }
-        ],
-        "matcher": ""
+        ]
       }
     ],
     "SessionStart": [
       {
+        "matcher": "",
         "hooks": [
           {
+            "type": "command",
             "command": "C:/Users/Lzw/.bun/bin/bun.exe \"C:/Users/Lzw/.confirmo/hooks/confirmo-hook.js\"",
-            "timeout": 5,
-            "type": "command"
+            "timeout": 5
           }
-        ],
-        "matcher": ""
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\Lzw\\.claude\\hooks\\herdr-agent-state.ps1\" session",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "Stop": [
       {
+        "matcher": "",
         "hooks": [
           {
+            "type": "command",
             "command": "C:/Users/Lzw/.bun/bin/bun.exe \"C:/Users/Lzw/.confirmo/hooks/confirmo-hook.js\"",
-            "timeout": 5,
-            "type": "command"
+            "timeout": 5
           }
-        ],
-        "matcher": ""
+        ]
       }
     ],
     "UserPromptSubmit": [
       {
+        "matcher": "",
         "hooks": [
           {
+            "type": "command",
             "command": "C:/Users/Lzw/.bun/bin/bun.exe \"C:/Users/Lzw/.confirmo/hooks/confirmo-hook.js\"",
-            "timeout": 5,
-            "type": "command"
+            "timeout": 5
           }
-        ],
-        "matcher": ""
+        ]
       }
     ]
   },
-  "model": "opus"
+  "enabledPlugins": {
+    "glm-plan-bug@zai-coding-plugins": true,
+    "glm-plan-usage@zai-coding-plugins": true
+  },
+  "theme": "light-daltonized",
+  "tui": "fullscreen"
 }

@@ -1,16 +1,163 @@
-# Codex 配置（Windows 变体）
-# 双下划线占位符由 agents/apply.sh 用 ~/.config/dotfiles/secrets.env 渲染，真实密钥永不入库
-# 机器特定的运行时状态（hooks.state / node_repl / marketplaces / projects）不同步
-model_provider = "openai"
-model = "gpt-6-astra"
-disable_response_storage = true
-notify = [ "C:/Users/Lzw/.bun/bin/bun.exe", "C:/Users/Lzw/.confirmo/hooks/confirmo-codex-hook.js" ]
+model = "gpt-6.1-terra"
 model_reasoning_effort = "max"
-personality = "pragmatic"
+
+model_provider = "openai"
 forced_login_method = "chatgpt"
 
-[plugins]
+
+notify = [ "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\\app\\resources\\cua_node\\bin\\node_modules\\@oai\\sky\\bin\\windows\\codex-computer-use.exe", "turn-ended" ]
+[mcp_servers.utools]
+url = "http://127.0.0.1:3501/mcp"
+
+[mcp_servers.utools.http_headers]
+x-mcp-key = "__UTOOLS_MCP_KEY__"
+
+[mcp_servers.web-reader]
+url = "https://open.bigmodel.cn/api/mcp/web_reader/mcp"
+
+[mcp_servers.web-reader.http_headers]
+Authorization = "Bearer __GLM_API_KEY__"
+
+[mcp_servers.web-search-prime]
+url = "https://open.bigmodel.cn/api/mcp/web_search_prime/mcp"
+
+[mcp_servers.web-search-prime.http_headers]
+Authorization = "Bearer __GLM_API_KEY__"
+
+[mcp_servers.zai-mcp-server]
+command = "cmd"
+args = ["/c", "npx", "-y", "zai-mcp-server-package"]
+
+[mcp_servers.zread]
+url = "https://open.bigmodel.cn/api/mcp/zread/mcp"
+
+[mcp_servers.zread.http_headers]
+Authorization = "Bearer __GLM_API_KEY__"
+
+[mcp_servers.node_repl]
+args = []
+command = 'C:\Program Files\WindowsApps\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\app\resources\cua_node\bin\node_repl.exe'
+env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY", "CODEX_WINDOWS_REGISTERED_CORE"]
+startup_timeout_sec = 120
+
+[mcp_servers.node_repl.env]
+NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
+NODE_REPL_NODE_MODULE_DIRS = 'C:\Program Files\WindowsApps\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\app\resources\cua_node\bin\node_modules'
+NODE_REPL_NODE_PATH = 'C:\Program Files\WindowsApps\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\app\resources\cua_node\bin\node.exe'
+NODE_REPL_TRUSTED_CODE_PATHS = 'C:\Users\Lzw\.codex;C:\Program Files\WindowsApps\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\app\resources\cua_node\bin\node_modules'
+CODEX_HOME = 'C:\Users\Lzw\.codex'
+BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab,mcpapps"
+BROWSER_USE_TINYSKY_ENABLED = "1"
+NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
+NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
+BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
+BROWSER_USE_CODEX_APP_VERSION = "26.1120.50957"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"C:/Users/Lzw/.codex/plugins/cache/openai-bundled/browser/26.1120.50957/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+SKY_CUA_NATIVE_PIPE = "1"
+SKY_CUA_NATIVE_PIPE_DIRECTORY = '\\.\pipe\codex-computer-use-d4ef9096-49f0-4070-8918-dfd6f873ad42'
+CODEX_CLI_PATH = 'C:\Program Files\WindowsApps\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\app\resources\codex.exe'
+NODE_REPL_UNTRUSTED_ENV_ALLOWLIST = "CODEX_WINDOWS_REGISTERED_CORE"
+NODE_REPL_LAZY_TRUSTED_WORKER = "0"
+NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
+
+[mcp_servers.cloudflare]
+url = "https://mcp.cloudflare.com/mcp"
+
+[mcp_servers.cloudflare-bindings]
+url = "https://bindings.mcp.cloudflare.com/mcp"
+
+[mcp_servers.cloudflare-builds]
+url = "https://builds.mcp.cloudflare.com/mcp"
+
+[mcp_servers.cloudflare-docs]
+url = "https://docs.mcp.cloudflare.com/mcp"
+
+[mcp_servers.cloudflare-observability]
+url = "https://observability.mcp.cloudflare.com/mcp"
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@latest", "--isolated"]
+
+[mcp_servers."@smithery-ai-fetch"]
+command = "cmd"
+args = ["/c", "npx", "-y", "@smithery/cli@latest", "run", "@smithery-ai/fetch", "--config", "{}"]
+
+[mcp_servers."@smithery-ai-server-sequential-thinking"]
+command = "cmd"
+args = ["/c", "npx", "-y", "@smithery/cli@latest", "run", "@smithery-ai/server-sequential-thinking", "--config", "{}"]
+
+[mcp_servers."@wopal-mcp-server-hotnews"]
+command = "cmd"
+args = ["/c", "npx", "@wopal/mcp-server-hotnews"]
+
+[mcp_servers.TestSprite]
+command = "npx @testsprite/testsprite-mcp@latest"
+
+[mcp_servers.TestSprite.env]
+API_KEY = "sk-user-3fCQMVMTSfrLZyYKxtSsNKQn3L0a6BFzH1wB9wHTApx4QSIMVVga5ayWYybHLtz3jIPbYYwuPq9dLRSd2IIuep79MdwRDEkp-BEQpvt-m0ieCtTYI7c-XUvsni9T3YecOcI"
+
+[mcp_servers.agit]
+command = 'C:\Users\Lzw\AppData\Local\npm-cache\_npx\ab3b7ac2f54f5661\node_modules\@einsia\agent-git-win32-x64\bin\agit.exe'
+args = ["mcp"]
+
+[mcp_servers.duckduckgo-mcp-server]
+command = "cmd"
+args = ["/c", "npx", "-y", "@smithery/cli@latest", "run", "@nickclyde/duckduckgo-mcp-server"]
+
+[mcp_servers.files]
+command = "cmd"
+args = ["/c", "npx", "-y", "@modelcontextprotocol/server-filesystem", "C:/Users/Lzw/Desktop"]
+
+[mcp_servers.hn-server]
+command = "cmd"
+args = ["/c", "npx", "-y", "@smithery/cli@latest", "run", "@pskill9/hn-server"]
+
+[mcp_servers.arc]
+command = "node"
+args = ["C:/Users/Lzw/.arc-ui-pro/bin/arc-mcp.mjs"]
+
+[mcp_servers.kovaview]
+url = "https://kovaview.com/api/mcp"
+bearer_token_env_var = "KOVAVIEW_API_KEY"
+
+[desktop]
+toys-confetti-enabled = true
+enabled-reasoning-efforts = [
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "ultra",
+    "persistent",
+    "none",
+    "minimal",
+    "max",
+]
+external-agent-import-sync-item-types = "all"
+appearanceLightCodeThemeId = "codex"
+conversationDetailMode = "STEPS_COMMANDS"
+agent-usage-reset-enabled = true
+keepRemoteControlAwakeWhilePluggedIn = true
+selected-avatar-id = "pet_6acdc0af22708191a4c300832c960034"
+
+appearanceTheme = "light"
+appearanceLightChromeTheme = { accent = "#52769A", contrast = 64, fonts = { code = "Cascadia Code", ui = "Segoe UI" }, ink = "#303D4B", opaqueWindows = true, semanticColors = { diffAdded = "#BCE8CF", diffRemoved = "#F7B8CE", skill = "#52769A" }, surface = "#F9FAFC" }
+migratedFollowUpQueueToSteer = true
+show-context-window-usage = true
+
+[marketplaces.openai-primary-runtime]
+source_type = "local"
+source = '\\?\C:\Users\Lzw\.cache\codex-runtimes\codex-primary-runtime\plugins\openai-primary-runtime'
+
+[marketplaces.openai-bundled]
+source_type = "local"
+source = '\\?\C:\Users\Lzw\.codex\.tmp\bundled-marketplaces\openai-bundled'
+
 [plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."pdf@openai-primary-runtime"]
 enabled = true
 
 [plugins."spreadsheets@openai-primary-runtime"]
@@ -19,63 +166,164 @@ enabled = true
 [plugins."presentations@openai-primary-runtime"]
 enabled = true
 
-[plugins."cloudflare@openai-curated"]
+[plugins."template-creator@openai-primary-runtime"]
 enabled = true
 
-[mcp_servers]
-[mcp_servers.utools]
-type = "http"
-url = "http://127.0.0.1:3501/mcp"
+[plugins."browser@openai-bundled"]
+enabled = true
 
-[mcp_servers.utools.headers]
-x-mcp-key = "__UTOOLS_MCP_KEY__"
+[plugins."unified-computer-use@openai-bundled"]
+enabled = true
 
-[mcp_servers.utools.http_headers]
-x-mcp-key = "__UTOOLS_MCP_KEY__"
+[plugins."chrome@openai-bundled"]
+enabled = true
 
-[mcp_servers.web-reader]
-type = "http"
-url = "https://open.bigmodel.cn/api/mcp/web_reader/mcp"
+[plugins."computer-use@openai-bundled"]
+enabled = true
 
-[mcp_servers.web-reader.headers]
-Authorization = "Bearer __GLM_API_KEY__"
+[plugins."visualize@openai-bundled"]
+enabled = true
 
-[mcp_servers.web-reader.http_headers]
-Authorization = "Bearer __GLM_API_KEY__"
-
-[mcp_servers.web-search-prime]
-type = "http"
-url = "https://open.bigmodel.cn/api/mcp/web_search_prime/mcp"
-
-[mcp_servers.web-search-prime.headers]
-Authorization = "Bearer __GLM_API_KEY__"
-
-[mcp_servers.web-search-prime.http_headers]
-Authorization = "Bearer __GLM_API_KEY__"
-
-[mcp_servers.zai-mcp-server]
-type = "stdio"
-command = "cmd"
-args = [ "/c", "npx", "-y", "zai-mcp-server-package" ]
-
-[mcp_servers.zread]
-type = "http"
-url = "https://open.bigmodel.cn/api/mcp/zread/mcp"
-
-[mcp_servers.zread.headers]
-Authorization = "Bearer __GLM_API_KEY__"
-
-[mcp_servers.zread.http_headers]
-Authorization = "Bearer __GLM_API_KEY__"
-
-[features]
-js_repl = false
+[plugins."codex-app-tools@openai-bundled"]
+enabled = true
 
 [windows]
 sandbox = "elevated"
 
-[mcp_servers.arc]
-url = "https://uiarc.dev/api/mcp"
+[shell_environment_policy]
+inherit = "core"
+
+[shell_environment_policy.set]
+CLAUDE_CODE_MODEL_CAPABILITIES = "mythos-magpie-9643461967=effort,xhigh_effort,max_effort;mythos-magpie-8815874255=effort,xhigh_effort,max_effort;mythos-magpie-8666606129=effort,xhigh_effort,max_effort;mythos-magpie-2583591038=effort,xhigh_effort,max_effort;mythos-magpie-7022560808=effort,xhigh_effort,max_effort;mythos-magpie-7938566880=effort,xhigh_effort,max_effort;mythos-magpie-1108465074=effort;mythos-magpie-1596836863=effort,max_effort;mythos-magpie-2085208652=effort,xhigh_effort,max_effort;mythos-magpie-0567404767=effort,xhigh_effort,max_effort;mythos-magpie-4632718873=effort,xhigh_effort,max_effort;mythos-magpie-6315272322=effort,xhigh_effort,max_effort;mythos-magpie-6803644111=effort,max_effort;mythos-magpie-0221435544=effort,max_effort;mythos-magpie-3882535464=effort,max_effort;mythos-magpie-3394163675=effort,max_effort;mythos-magpie-8741060960=effort,xhigh_effort,max_effort;mythos-magpie-6910589927=effort,max_effort;mythos-magpie-1541390400=effort,xhigh_effort,max_effort;mythos-magpie-8991059334=effort,xhigh_effort;mythos-magpie-9479431123=effort,xhigh_effort,max_effort;mythos-magpie-9044062868=effort,xhigh_effort,max_effort;mythos-magpie-3637799789=effort,xhigh_effort,max_effort;mythos-magpie-8557715854=effort,xhigh_effort,max_effort;mythos-magpie-1026517788=effort,xhigh_effort,max_effort;mythos-magpie-4643602974=effort,max_effort;mythos-magpie-3603416934=effort,xhigh_effort,max_effort;mythos-magpie-9439517326=effort,xhigh_effort;mythos-magpie-8519697595=effort,xhigh_effort;mythos-magpie-8502687545=effort,xhigh_effort;mythos-magpie-1021931576=effort,max_effort;mythos-magpie-7745537730=effort,max_effort;mythos-magpie-3980782094=effort,max_effort;mythos-magpie-4169136146=effort,max_effort;mythos-magpie-3680764357=effort,max_effort;mythos-magpie-1360618332=effort,max_effort;mythos-magpie-0668620236=effort,xhigh_effort,max_effort;mythos-magpie-8374200124=effort,max_effort;mythos-magpie-9272306476=effort,max_effort;mythos-magpie-0305473534=effort,xhigh_effort,max_effort;mythos-magpie-9598112088=effort,xhigh_effort;mythos-magpie-8132996721=effort,xhigh_effort,max_effort;mythos-magpie-8770528758=effort,xhigh_effort,max_effort;mythos-magpie-0071726746=effort,xhigh_effort,max_effort;mythos-magpie-5223702436=effort,xhigh_effort,max_effort;mythos-magpie-5353264231=effort,xhigh_effort,max_effort;mythos-magpie-4508646542=effort,xhigh_effort,max_effort;mythos-magpie-9614455465=effort,max_effort;mythos-magpie-6085656197=effort,max_effort;mythos-magpie-3676742353=effort,max_effort;mythos-magpie-1528675390=effort,xhigh_effort,max_effort;mythos-magpie-2031911559=effort,max_effort;mythos-magpie-7714121737=effort,xhigh_effort,max_effort;mythos-magpie-5358042594=effort,xhigh_effort,max_effort;mythos-magpie-1846812509=effort,xhigh_effort,max_effort;mythos-magpie-5398841747=effort,xhigh_effort;mythos-magpie-5487751739=effort,max_effort;mythos-magpie-0910805685=effort,xhigh_effort;mythos-magpie-0867577830=effort,max_effort;mythos-magpie-0528129843=effort,xhigh_effort;mythos-magpie-5887213536=effort,xhigh_effort;mythos-magpie-7261922198=effort,xhigh_effort;mythos-magpie-9817966179=effort,xhigh_effort;mythos-magpie-9355170318=effort,max_effort;mythos-magpie-2016555641=effort,max_effort;mythos-magpie-4422098169=effort;mythos-magpie-5908349806=effort;mythos-magpie-4165114142=effort,max_effort;mythos-magpie-9598072746=effort,xhigh_effort,max_effort;mythos-magpie-5575114609=effort,xhigh_effort,max_effort;mythos-magpie-5135725427=effort;mythos-magpie-8865256470=effort,xhigh_effort,max_effort;mythos-magpie-5032856413=effort,xhigh_effort;mythos-magpie-9869096301=effort,xhigh_effort;mythos-magpie-5747269723=effort,xhigh_effort,max_effort;mythos-magpie-0931984783=effort,xhigh_effort,max_effort;mythos-magpie-7511036493=effort,xhigh_effort,max_effort;mythos-magpie-2134044270=effort,xhigh_effort,max_effort;mythos-magpie-6552034659=effort,xhigh_effort,max_effort;mythos-magpie-4928170756=effort,xhigh_effort,max_effort;mythos-magpie-3607114367=effort,xhigh_effort,max_effort;mythos-magpie-1751359529=effort,xhigh_effort,max_effort;mythos-magpie-6771838342=effort,xhigh_effort,max_effort;mythos-magpie-4272726956=effort,xhigh_effort,max_effort;mythos-magpie-0704526945=effort,xhigh_effort,max_effort;mythos-magpie-7447795903=effort,xhigh_effort,max_effort;mythos-magpie-7523980660=effort,xhigh_effort,max_effort;mythos-magpie-0855062388=effort,xhigh_effort,max_effort;mythos-magpie-4459956328=effort,xhigh_effort,max_effort;mythos-magpie-6959424114=effort,xhigh_effort;mythos-magpie-1181488928=effort,xhigh_effort;mythos-magpie-2520197895=effort,xhigh_effort;mythos-magpie-9090930702=effort,xhigh_effort;mythos-magpie-6471052325=effort,xhigh_effort;mythos-magpie-6057874211=effort,xhigh_effort;mythos-magpie-2645406890=effort,xhigh_effort;mythos-magpie-7950956426=effort,xhigh_effort;mythos-magpie-9401283059=effort,xhigh_effort;mythos-magpie-4055403368=effort;mythos-magpie-9997088753=effort,xhigh_effort;mythos-magpie-8912911270=effort;mythos-magpie-8307468973=effort;mythos-magpie-4614381799=effort,max_effort;mythos-magpie-0719425245=effort,max_effort;mythos-magpie-4311473857=effort,max_effort;mythos-magpie-8697424031=effort,max_effort;mythos-magpie-7805106702=effort,max_effort;mythos-magpie-0902786427=effort,xhigh_effort;mythos-magpie-2798300829=effort,xhigh_effort,max_effort;mythos-magpie-1391158216=effort,xhigh_effort;mythos-magpie-4980389072=effort,xhigh_effort;mythos-magpie-7194639219=effort,xhigh_effort,max_effort;mythos-magpie-6960507425=effort,xhigh_effort,max_effort;mythos-magpie-4203157168=effort,max_effort;mythos-magpie-7954806631=effort,max_effort;mythos-magpie-3714785379=effort,max_effort;mythos-magpie-0296272226=effort;mythos-magpie-6394241514=effort;mythos-magpie-4738463443=effort;mythos-magpie-9763568866=effort;mythos-magpie-9599194317=effort;mythos-magpie-1066731962=effort;mythos-magpie-9511725913=effort;mythos-magpie-6399943453=effort;mythos-magpie-5760327332=effort;mythos-magpie-1883737197=effort;mythos-magpie-5166749108=effort"
+CLAUDE_CODE_AUTO_COMPACT_WINDOW = "272000"
+CLAUDE_CODE_MAX_OUTPUT_TOKENS = "64000"
+CLAUDE_CODE_MAX_CONTEXT_TOKENS = "100000"
+ANTHROPIC_AUTH_TOKEN = "__GLM_API_KEY__"
+ANTHROPIC_BASE_URL = "https://open.bigmodel.cn/api/anthropic"
+ANTHROPIC_DEFAULT_HAIKU_MODEL = "glm-5.2"
+ANTHROPIC_DEFAULT_OPUS_MODEL = "glm-5.3-flashx[1M]"
+ANTHROPIC_DEFAULT_SONNET_MODEL = "glm-5.3-flash[1M]"
+API_TIMEOUT_MS = "3000000"
+CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1"
+CLAUDE_CODE_EFFORT_LEVEL = "max"
+CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS = "1"
+ENABLE_TOOL_SEARCH = "true"
+ANTHROPIC_DEFAULT_HAIKU_MODEL_NAME = "glm-5.2"
+ANTHROPIC_DEFAULT_SONNET_MODEL_NAME = "glm-5.3-flash"
+ANTHROPIC_DEFAULT_OPUS_MODEL_NAME = "glm-5.3-flashx"
+ANTHROPIC_DEFAULT_FABLE_MODEL = "glm-5.3[1M]"
+ANTHROPIC_DEFAULT_FABLE_MODEL_NAME = "glm-5.3"
+CLAUDE_CODE_SUBAGENT_MODEL = "glm-5.3-flash[1M]"
+ANTHROPIC_MODEL = "glm-5.2"
+
+[features]
+memories = true
+
+[memories]
+generate_memories = true
+use_memories = true
+
+[projects.'c:\users\lzw\onedrive\private\vaio cs33\文档\zhiping']
+trust_level = "trusted"
+
+[projects.'c:\users\lzw\onedrive\private\vaio cs33\文档\codextheme']
+trust_level = "trusted"
+
+[projects.'e:\thethreemusketeers']
+trust_level = "trusted"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:pre_tool_use:0:0']
+trusted_hash = "sha256:b55d115a05f2ce039b2cab88dea5aba0624d8d2e0dde7540aca1a6ebf345e7f5"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:pre_tool_use:0:1']
+trusted_hash = "sha256:f4e3c512b2c44078c7d2312010381c4697b5db0acea881a427f8bd10f428c232"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:pre_tool_use:0:2']
+trusted_hash = "sha256:f4e3c512b2c44078c7d2312010381c4697b5db0acea881a427f8bd10f428c232"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:pre_tool_use:0:3']
+trusted_hash = "sha256:f4e3c512b2c44078c7d2312010381c4697b5db0acea881a427f8bd10f428c232"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:pre_tool_use:0:4']
+trusted_hash = "sha256:f4e3c512b2c44078c7d2312010381c4697b5db0acea881a427f8bd10f428c232"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:pre_tool_use:0:5']
+trusted_hash = "sha256:f4e3c512b2c44078c7d2312010381c4697b5db0acea881a427f8bd10f428c232"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:post_tool_use:0:0']
+trusted_hash = "sha256:0da07f745d1cf834148b2159d139acbbed54be785e94f53b22ba81a9a396d989"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:post_tool_use:0:1']
+trusted_hash = "sha256:296031eb8fc0d9ea84a9082ef06d2d94e9ed0050ffa3bed5b91e9b8f4a8275a5"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:post_tool_use:0:2']
+trusted_hash = "sha256:296031eb8fc0d9ea84a9082ef06d2d94e9ed0050ffa3bed5b91e9b8f4a8275a5"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:post_tool_use:0:3']
+trusted_hash = "sha256:296031eb8fc0d9ea84a9082ef06d2d94e9ed0050ffa3bed5b91e9b8f4a8275a5"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:post_tool_use:0:4']
+trusted_hash = "sha256:296031eb8fc0d9ea84a9082ef06d2d94e9ed0050ffa3bed5b91e9b8f4a8275a5"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:post_tool_use:0:5']
+trusted_hash = "sha256:296031eb8fc0d9ea84a9082ef06d2d94e9ed0050ffa3bed5b91e9b8f4a8275a5"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:session_start:0:0']
+trusted_hash = "sha256:46ee8bc1b9a900e22f481c869759742a8dc67eb498aec41345c5092e8e5a56de"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:session_start:0:1']
+trusted_hash = "sha256:ef3904eb8988aeb00ccc82ede8466f49760e0d2e7320cf022ed448040f502995"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:session_start:0:2']
+trusted_hash = "sha256:ef3904eb8988aeb00ccc82ede8466f49760e0d2e7320cf022ed448040f502995"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:session_start:0:3']
+trusted_hash = "sha256:ef3904eb8988aeb00ccc82ede8466f49760e0d2e7320cf022ed448040f502995"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:session_start:0:4']
+trusted_hash = "sha256:ef3904eb8988aeb00ccc82ede8466f49760e0d2e7320cf022ed448040f502995"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:session_start:0:5']
+trusted_hash = "sha256:ef3904eb8988aeb00ccc82ede8466f49760e0d2e7320cf022ed448040f502995"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:session_start:1:0']
+trusted_hash = "sha256:e62adb39985b215c91e5dc045d7f2b9fa5e5f76467ca1cb94e4d27aec54e153d"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:user_prompt_submit:0:0']
+trusted_hash = "sha256:b8f2d3b50285d59596d28d51dd62a0adff5238ec2e1b6e9e2e741f174de04d98"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:user_prompt_submit:0:1']
+trusted_hash = "sha256:f4911c0fc7e6ceb9e85dfdf767fca1a4d1700c8966a4f9b13239731f56ab8a12"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:user_prompt_submit:0:2']
+trusted_hash = "sha256:f4911c0fc7e6ceb9e85dfdf767fca1a4d1700c8966a4f9b13239731f56ab8a12"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:user_prompt_submit:0:3']
+trusted_hash = "sha256:f4911c0fc7e6ceb9e85dfdf767fca1a4d1700c8966a4f9b13239731f56ab8a12"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:user_prompt_submit:0:4']
+trusted_hash = "sha256:f4911c0fc7e6ceb9e85dfdf767fca1a4d1700c8966a4f9b13239731f56ab8a12"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:user_prompt_submit:0:5']
+trusted_hash = "sha256:f4911c0fc7e6ceb9e85dfdf767fca1a4d1700c8966a4f9b13239731f56ab8a12"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:stop:0:0']
+trusted_hash = "sha256:a1ef9edec3266b526d7ca470cb424c5f95f630af99e14438c23d83b3c2f2e266"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:stop:0:1']
+trusted_hash = "sha256:efcaac76b8b44465120d2c1e524b961616a9945446266874449dd91028ebbc4b"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:stop:0:2']
+trusted_hash = "sha256:efcaac76b8b44465120d2c1e524b961616a9945446266874449dd91028ebbc4b"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:stop:0:3']
+trusted_hash = "sha256:efcaac76b8b44465120d2c1e524b961616a9945446266874449dd91028ebbc4b"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:stop:0:4']
+trusted_hash = "sha256:efcaac76b8b44465120d2c1e524b961616a9945446266874449dd91028ebbc4b"
+
+[hooks.state.'C:\Users\Lzw\.codex\hooks.json:stop:0:5']
+trusted_hash = "sha256:efcaac76b8b44465120d2c1e524b961616a9945446266874449dd91028ebbc4b"
 
 # Legacy conversation IDs use the official ChatGPT login; no relay endpoints.
 [model_providers.custom]
@@ -83,7 +331,3 @@ name = "OpenAI"
 wire_api = "responses"
 requires_openai_auth = true
 supports_websockets = true
-
-[mcp_servers.kovaview]
-url = "https://kovaview.com/api/mcp"
-bearer_token_env_var = "KOVAVIEW_API_KEY"

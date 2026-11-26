@@ -21,15 +21,28 @@ Arc task:
 - [ ] 6. Review: run checklist.md, fix, run it again until every line passes
 ```
 
-**Find.** With the Arc MCP server (`https://uiarc.dev/api/mcp`): `search_components` with the user's intent, then `get_component` on the top two or three and compare `whenToUse` and `whenNotToUse`. The first connection opens a browser sign-in to an Arc account (free is enough); if a tool call fails with an auth error, ask the user to reconnect the server rather than guessing. Results mark Pro items `pro, unlocked` when the signed-in account has Pro; otherwise pass `tier: "free"`. Without MCP: read `https://uiarc.dev/llms.txt`, then `https://uiarc.dev/components/<id>/markdown`. Never rebuild an Arc item from scratch, and never reconstruct or imitate Pro source.
+**Find.** This machine has the full **Arc UI Pro** archive (250 Pro components/blocks + 36 bundled free deps + docs + media) installed locally at `C:/Users/Lzw/.arc-ui-pro`.
+- With the local `arc` MCP server (`arc-ui-pro-local`): call `search_components`, then `get_component` on the top two or three and compare `whenToUse` and `whenNotToUse`. All Pro items are unlocked locally.
+- Without MCP (or directly in terminal): run `arc-pro search "<intent>"` and `arc-pro info <id>`, or read `C:/Users/Lzw/.arc-ui-pro/index.json` and `C:/Users/Lzw/.arc-ui-pro/docs/<kind>-<id>.md`.
+- For free-only items not bundled in `registry-deps/`: read `https://uiarc.dev/llms.txt` or `https://uiarc.dev/components/<id>/markdown`. Never rebuild an Arc item from scratch.
 
 **Install.**
 
+For any local Pro component/block (and the 36 bundled free dependencies), run:
+
 ```bash
-npx shadcn@latest add @uiarc/button @uiarc/input @uiarc/switch
+arc-pro add <id1> <id2> -y
 ```
 
-This needs `{ "registries": { "@uiarc": "https://uiarc.dev/r/{name}.json" } }` in `components.json`; without it use full URLs (`https://uiarc.dev/r/button.json`). Once per project: `import "@/components/arc/foundation.css";` in the root layout (Arc installs into an `arc/` folder under the `components` alias from `components.json`, for example `src/components/arc/`, and its files import each other with relative paths, so no `tsconfig.json` change is needed), and load Geist and Inter as `--font-geist` and `--font-inter`. Pro members install `@uiarc-pro/<id>` with a Pro token (`https://uiarc.dev/docs/ai#pro-access`).
+`arc-pro add` serves the local archive (`C:/Users/Lzw/.arc-ui-pro/registry/` and `registry-deps/`) to `npx shadcn@latest add` over an ephemeral localhost registry, resolves all dependencies offline, handles `delivery-tracker` and `layout-morph`, and copies any referenced `public/media/` assets into the project's `public/media/`. Do **not** ask for `ARC_PRO_TOKEN` or try to authenticate with `uiarc.dev/api/mcp` (that remote Pro MCP is disabled).
+
+For free items not in the local bundle (including `foundation` if needed):
+
+```bash
+npx shadcn@latest add https://uiarc.dev/r/button.json
+```
+
+Once per project: `import "@/components/arc/foundation.css";` in the root layout (Arc installs into an `arc/` folder under the `components` alias from `components.json`, for example `src/components/arc/`, and its files import each other with relative paths, so no `tsconfig.json` change is needed), and load Geist and Inter as `--font-geist` and `--font-inter`.
 
 **Wire.** Copy the import line from the item's usage example (a few use a default export, such as `segmented-control`). Selection components take `value` and `onValueChange`; pickers and editors (`date-picker`, `calendar`, `time-picker`) take `value` and `onChange`. When a callback is typed `void | Promise<…>`, return the promise: the item shows its own pending, success, and error states.
 

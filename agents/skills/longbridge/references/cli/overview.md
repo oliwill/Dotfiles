@@ -17,33 +17,26 @@ Do not rely on hardcoded documentation for command syntax or flags — use `--he
 
 ## Installation
 
+> **Quickest:** run the installer bundled with the `longbridge` skill — `sh scripts/install-cli.sh` (macOS / Linux) or `powershell -ExecutionPolicy Bypass -File scripts\install-cli.ps1` (Windows), paths relative to the `longbridge` skill directory. Confirm with the user before installing.
+
 ```bash
 # macOS (Homebrew — recommended)
 brew install --cask longbridge/tap/longbridge-terminal
-
-# macOS / Linux (install script)
-curl -sSL https://open.longbridge.com/longbridge/longbridge-terminal/install | sh
-# Installs `longbridge` binary to /usr/local/bin
 ```
 
-Windows (Scoop or PowerShell):
+Windows (Scoop):
 
 ```powershell
-# Scoop
 scoop install https://open.longbridge.com/longbridge/longbridge-terminal/longbridge.json
-
-# Or PowerShell install script
-iwr https://open.longbridge.com/longbridge/longbridge-terminal/install.ps1 | iex
 ```
+
+Other platforms: download a release binary from <https://github.com/longbridge/longbridge-terminal/releases> and put `longbridge` on your `PATH`.
 
 ## Update
 
 ```bash
 # Built-in updater
 longbridge update
-
-# Or re-run the install script (any platform)
-curl -sSL https://open.longbridge.com/longbridge/longbridge-terminal/install | sh
 ```
 
 ## Authentication
@@ -51,13 +44,12 @@ curl -sSL https://open.longbridge.com/longbridge/longbridge-terminal/install | s
 Uses OAuth 2.0 — no manual token or key management needed:
 
 ```bash
-longbridge auth login    # Opens browser OAuth flow; token saved to
-                         # ~/.longbridge/terminal/.openapi-session
-longbridge auth logout   # Clear saved session token
+longbridge auth login    # Opens browser OAuth flow; the CLI manages the session itself
+longbridge auth logout   # Sign out and clear the session
 longbridge check    # Verify connectivity and token (no auth required)
 ```
 
-**China Mainland:** The CLI auto-detects CN by probing `geotest.lbkrs.com` on startup (non-blocking). Result cached at `~/.longbridge/openapi/region-cache`. CN users automatically use `.cn` endpoints.
+**China Mainland:** The CLI auto-detects CN by probing `geotest.lbkrs.com` on startup (non-blocking). CN users automatically use `.cn` endpoints.
 
 ## Environment Variables
 
@@ -113,6 +105,27 @@ longbridge filing list TSLA.US
 # Step 2: pull full Markdown content of a specific filing
 longbridge filing detail TSLA.US 610186794100660481 --file-index 0
 ```
+
+## Longbridge AI Agents
+
+`longbridge agent` talks to Longbridge's own AI agents (research, stock analysis, screeners, custom workflow agents). This is distinct from the data commands above: the agent answers in prose, not JSON records.
+
+```bash
+longbridge agent workspaces                       # workspaces holding your agents
+longbridge agent list                             # chat-capable agents (--all includes workflow agents)
+longbridge agent chat chatbot "分析一下 TSLA"      # first round
+longbridge agent chat chatbot <CHAT_UID> <MSG_ID> "继续"   # follow-up
+longbridge agent continue chatbot <CHAT_UID> <MSG_ID> --answer "…"  # resume an interrupted run
+longbridge agent --skill                          # skill document written for AI harnesses
+```
+
+Key points:
+
+- **`chatbot` (LongbridgeAI) is public** — usable by any account, and it does not appear in `agent list` because no endpoint enumerates public agents.
+- **Runs take 1–2 minutes.** Transport is SSE; `--stream` prints tokens as they arrive.
+- **Follow-ups need both IDs** from the previous response: `chat_uid` and `message_id`.
+- **`status: "interrupted"`** means the agent asked clarifying questions — answer them with `agent continue`, not `agent chat`.
+- **`--skill`** prints a static document (no auth, no network) describing the whole flow; point a harness at it rather than duplicating the details here.
 
 ## Extended Hours (Pre/Post Market)
 

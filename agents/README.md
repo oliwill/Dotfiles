@@ -1,6 +1,6 @@
 # AI Agent 配置同步层
 
-跨设备同步 Claude Code / Pi / Codex / OMP 的配置与 Skills。密钥不入库，由本机 `secrets.env` 渲染（建议用 1Password 管理）。
+跨设备同步 Claude Code / Pi / Codex / OMP / Paseo 的配置与 Skills。密钥不入库，由本机 `secrets.env` 渲染（建议用 1Password 管理）。
 
 ## 目录结构
 
@@ -18,6 +18,7 @@ agents/
 │   ├── config-windows.toml.tmpl   # Codex 配置（Windows 变体模板）
 │   └── AGENTS.md
 ├── omp/                           # Oh My Pi
+├── paseo/config.json              # Paseo 配置（provider 定义，无密钥，全平台共享）
 ├── secrets.env.example            # 密钥模板（复制到 ~/.config/dotfiles/secrets.env）
 ├── apply.sh                       # 应用到本机（仓库 → 家目录）
 ├── sync.sh                        # 终端启动自动对齐（git pull + apply）

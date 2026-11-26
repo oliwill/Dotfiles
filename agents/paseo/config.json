@@ -1,0 +1,58 @@
+{
+  "$schema": "https://paseo.sh/schemas/paseo.config.v1.json",
+  "version": 1,
+  "daemon": {
+    "mcp": {
+      "injectIntoAgents": true
+    }
+  },
+  "agents": {
+    "providers": {
+      "magpie": {
+        "extends": "claude",
+        "label": "magpie",
+        "description": "GLM routing groups via local magpie proxy (migrated from T3 Code)",
+        "env": {
+          "ANTHROPIC_BASE_URL": "http://127.0.0.1:3425",
+          "ANTHROPIC_AUTH_TOKEN": "magpie",
+          "CLAUDE_CODE_AUTO_MODE_SERVER": "0",
+          "ENABLE_TOOL_SEARCH": "true"
+        },
+        "models": [
+          {
+            "id": "group/plan-research",
+            "label": "研究与日常 · GLM优先 · routing group",
+            "isDefault": true
+          },
+          {
+            "id": "group/plan-fast",
+            "label": "快速整理 · GLM Flash · routing group"
+          }
+        ]
+      },
+      "magpie-codex": {
+        "extends": "codex",
+        "label": "magpie · Codex",
+        "description": "Codex via magpie proxy Responses API (migrated from T3 Code)",
+        "env": {
+          "OPENAI_API_KEY": "magpie",
+          "OPENAI_BASE_URL": "http://127.0.0.1:3425"
+        },
+        "models": [
+          {
+            "id": "group/plan-research",
+            "label": "研究与日常 · GLM优先 · routing group",
+            "isDefault": true
+          },
+          {
+            "id": "group/plan-fast",
+            "label": "快速整理 · GLM Flash · routing group"
+          }
+        ]
+      },
+      "omp": {
+        "enabled": true
+      }
+    }
+  }
+}

@@ -87,4 +87,11 @@ render "$codex_tmpl" "$HOME/.codex/config.toml" || echo "[apply] 跳过 codex �
 [ -f "$AGENTS_DIR/omp/models.yml.tmpl" ] && render "$AGENTS_DIR/omp/models.yml.tmpl" "$HOME/.omp/agent/models.yml" || true
 [ -f "$AGENTS_DIR/omp/config.yml" ] && mkdir -p "$HOME/.omp/agent" && cp "$AGENTS_DIR/omp/config.yml" "$HOME/.omp/agent/config.yml" && echo "[同步] ~/.omp/agent/config.yml"
 
+# 6. Paseo（config.json 直接复制；Paseo 未安装时先落盘，装好后即生效）
+if [ -f "$AGENTS_DIR/paseo/config.json" ]; then
+    mkdir -p "$HOME/.paseo"
+    cp "$AGENTS_DIR/paseo/config.json" "$HOME/.paseo/config.json"
+    echo "[同步] ~/.paseo/config.json"
+fi
+
 echo "[apply] 完成"

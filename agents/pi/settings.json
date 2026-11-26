@@ -1,11 +1,12 @@
 {
-  "defaultProvider": "kimi-coding",
-  "defaultModel": "k3",
+  "defaultModel": "glm-5.3",
+  "defaultProvider": "zai-coding-cn",
   "defaultThinkingLevel": "high",
   "theme": "dark",
+  "hideThinkingBlock": false,
   "packages": [
     "npm:pi-visualize-code-changes@1.0.0",
-    "npm:pi-subagents@0.37.0",
+    "npm:pi-subagents@0.73.1",
     "npm:pi-mcp-adapter@2.15.0",
     "npm:pi-web-access@0.14.0",
     "npm:pi-lens@3.8.72",
@@ -19,7 +20,18 @@
     "npm:pi-simplify@0.2.3",
     "npm:@firstpick/pi-prompts-git-pr@0.1.5",
     "npm:@firstpick/pi-skill-deep-research@0.1.8",
-    "npm:@victor-software-house/pi-curated-themes@0.2.1"
+    "npm:@victor-software-house/pi-curated-themes@0.2.1",
+    "npm:pi-memory@0.4.2",
+    "git:github.com/EveryInc/compound-engineering-plugin",
+    "npm:pi-ask-user@0.15.1"
   ],
-  "lastChangelogVersion": "0.83.0"
+  "lastChangelogVersion": "1.5.2",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-subagents@0.73.1\",\"scope\":\"user\"}": "0.73.1",
+    "{\"source\":\"npm:pi-mcp-adapter@2.15.0\",\"scope\":\"user\"}": "2.15.0",
+    "{\"source\":\"npm:pi-web-access@0.14.0\",\"scope\":\"user\"}": "0.14.0",
+    "{\"source\":\"npm:pi-lens@3.8.72\",\"scope\":\"user\"}": "3.8.72",
+    "{\"source\":\"npm:pi-memory@0.4.2\",\"scope\":\"user\"}": "0.4.2",
+    "{\"source\":\"git:github.com/EveryInc/compound-engineering-plugin\",\"scope\":\"user\"}": "3.31.1"
+  }
 }
