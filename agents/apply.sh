@@ -94,4 +94,16 @@ if [ -f "$AGENTS_DIR/paseo/config.json" ]; then
     echo "[同步] ~/.paseo/config.json"
 fi
 
+# 7. Gemini CLI / T3 Antigravity（精简全局指令）
+if [ -f "$AGENTS_DIR/gemini/GEMINI.md" ]; then
+    mkdir -p "$HOME/.gemini"
+    cp "$AGENTS_DIR/gemini/GEMINI.md" "$HOME/.gemini/GEMINI.md"
+    echo "[同步] ~/.gemini/GEMINI.md"
+    for ag_dir in "$HOME/.t3/userdata/providers/antigravity"/*; do
+        [ -d "$ag_dir" ] || continue
+        cp "$AGENTS_DIR/gemini/GEMINI.md" "$ag_dir/GEMINI.md"
+        echo "[同步] $ag_dir/GEMINI.md"
+    done
+fi
+
 echo "[apply] 完成"

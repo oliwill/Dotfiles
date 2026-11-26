@@ -24,6 +24,16 @@
     "ANTHROPIC_BASE_URL": "https://open.bigmodel.cn/api/anthropic",
     "API_TIMEOUT_MS": "3000000"
   },
+  "permissions": {
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.config/dotfiles/secrets.env)",
+      "Read(**/*credentials*)",
+      "Read(**/*secrets*)"
+    ]
+  },
   "theme": "light-daltonized",
   "model": "opus",
   "hooks": {"SessionStart":[{"matcher":"*","hooks":[{"type":"command","command":"bash '/Users/al/.claude/hooks/herdr-agent-state.sh' session","timeout":10}]}]}

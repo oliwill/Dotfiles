@@ -18,6 +18,7 @@ agents/
 │   ├── config-windows.toml.tmpl   # Codex 配置（Windows 变体模板）
 │   └── AGENTS.md
 ├── omp/                           # Oh My Pi
+├── gemini/GEMINI.md               # Gemini CLI / Antigravity 全局指令
 ├── paseo/config.json              # Paseo 配置（provider 定义，无密钥，全平台共享）
 ├── secrets.env.example            # 密钥模板（复制到 ~/.config/dotfiles/secrets.env）
 ├── apply.sh                       # 应用到本机（仓库 → 家目录）

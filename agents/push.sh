@@ -54,6 +54,7 @@ if [ -f "$HOME/.codex/config.toml" ]; then
     mask "$codex_dest" "__ZHIPU_ANTHROPIC_TOKEN__" "${ZHIPU_ANTHROPIC_TOKEN:-}"
     mask "$codex_dest" "__UTOOLS_MCP_KEY__" "${UTOOLS_MCP_KEY:-}"
     mask "$codex_dest" "__PROXY_BEARER_TOKEN__" "${PROXY_BEARER_TOKEN:-}"
+    mask "$codex_dest" "__TESTSPRITE_API_KEY__" "${TESTSPRITE_API_KEY:-}"
     echo "[回收] codex ($codex_dest，密钥已遮蔽)"
 fi
 [ -f "$HOME/.codex/AGENTS.md" ] && cp "$HOME/.codex/AGENTS.md" "$AGENTS_DIR/codex/AGENTS.md"
@@ -61,6 +62,13 @@ fi
 # 5. Paseo：config.json 无密钥无绝对路径，全平台共享单文件
 [ -f "$HOME/.paseo/config.json" ] && mkdir -p "$AGENTS_DIR/paseo" && cp "$HOME/.paseo/config.json" "$AGENTS_DIR/paseo/config.json"
 echo "[回收] paseo/config.json"
+
+# 6. Gemini
+if [ -f "$HOME/.gemini/GEMINI.md" ]; then
+    mkdir -p "$AGENTS_DIR/gemini"
+    cp "$HOME/.gemini/GEMINI.md" "$AGENTS_DIR/gemini/GEMINI.md"
+    echo "[回收] gemini/GEMINI.md"
+fi
 
 # 6. 提交推送
 cd "$REPO"

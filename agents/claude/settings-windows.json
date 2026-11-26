@@ -24,6 +24,14 @@
     "allow": [
       "Read(//c/Users/Lzw/.claude/skills/magpie-skills/**)",
       "Read(//c/Users/Lzw/.config/magpie/library/skills/**)"
+    ],
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.config/dotfiles/secrets.env)",
+      "Read(**/*credentials*)",
+      "Read(**/*secrets*)"
     ]
   },
   "model": "sonnet",
