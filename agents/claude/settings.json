@@ -1,5 +1,11 @@
 {
+  "extraKnownMarketplaces": {
+    "cursor-plugins": {
+      "source": { "source": "github", "repo": "cursor/plugins" }
+    }
+  },
   "enabledPlugins": {
+    "pstack@cursor-plugins": true,
     "competitive-ads-extractor@awesome-claude-skills": true,
     "content-research-writer@awesome-claude-skills": true,
     "document-skills@anthropic-agent-skills": true,
