@@ -1,17 +1,22 @@
 ---
-description: pstack per-role model choices (overrides skill defaults)
+description: pstack per-role model choices and T3 Code provider routing
 alwaysApply: true
 ---
-# pstack model configuration. One line per role. Delete a line to fall back to the skill default.
-# `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit Task `model` and spawn `generalPurpose`). Alias entries in a panel list still count toward its fan-out.
 # defaults: 3
 # budget: medium (high)
-feature, refactoring: claude-opus-5-5-high-fast
-bug-fix: claude-opus-5-5-high-fast
-perf-issue: claude-opus-5-5-high-fast
-hillclimb: claude-opus-5-5-high-fast
-judgment and prose: claude-opus-5-5-high-fast
-arena runners: claude-fable-5-2-medium, claude-opus-5-5-medium-fast, gemini-4-neon-high
-arena cross-judge pool: claude-opus-5-5-medium-fast, gemini-4-neon-high
-swarm workers: claude-opus-5-5-medium-fast
-interrogate reviewers: claude-fable-5-2-medium, claude-opus-5-5-medium-fast, gemini-4-neon-high
+# In T3 Code each role value below names a target. Dispatch with its exact
+# providerInstanceId, model and options. The effort suffix belongs to the
+# target label; send the model ID inside the JSON to the provider.
+# target gpt-6.2-sol-medium = {"providerInstanceId":"codex","model":"gpt-6.2-sol","options":{"reasoningEffort":"medium"}}
+# target claude-opus-5-5-high = {"providerInstanceId":"claudeAgent","model":"claude-opus-5-5","options":{"effort":"high","fastMode":false}}
+# target claude-opus-5-5-medium = {"providerInstanceId":"claudeAgent","model":"claude-opus-5-5","options":{"effort":"medium","fastMode":false}}
+# target gemini-4-neon-high = {"providerInstanceId":"antigravity","model":"gemini-4-neon","options":{"thought_level":"high"}}
+feature, refactoring: claude-opus-5-5-high
+bug-fix: claude-opus-5-5-high
+perf-issue: claude-opus-5-5-high
+hillclimb: claude-opus-5-5-high
+judgment and prose: claude-opus-5-5-high
+arena runners: gpt-6.2-sol-medium, claude-opus-5-5-medium, gemini-4-neon-high
+arena cross-judge pool: claude-opus-5-5-medium, gemini-4-neon-high
+swarm workers: gpt-6.2-sol-medium
+interrogate reviewers: gpt-6.2-sol-medium, claude-opus-5-5-medium, gemini-4-neon-high
