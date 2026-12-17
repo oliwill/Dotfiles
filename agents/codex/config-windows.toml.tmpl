@@ -1,11 +1,11 @@
-model = "gpt-6.1-terra"
-model_reasoning_effort = "max"
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"
 
 model_provider = "openai"
 forced_login_method = "chatgpt"
 
 
-notify = [ "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\\app\\resources\\cua_node\\bin\\node_modules\\@oai\\sky\\bin\\windows\\codex-computer-use.exe", "turn-ended" ]
+notify = [ "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.2500.0_x64__2p2nqsd0c76g0\\app\\resources\\cua_node\\bin\\node_modules\\@oai\\sky\\bin\\windows\\codex-computer-use.exe", "turn-ended" ]
 [mcp_servers.utools]
 url = "http://127.0.0.1:3501/mcp"
 
@@ -36,28 +36,31 @@ Authorization = "Bearer __GLM_API_KEY__"
 
 [mcp_servers.node_repl]
 args = []
-command = 'C:\Program Files\WindowsApps\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\app\resources\cua_node\bin\node_repl.exe'
+command = 'C:\Program Files\WindowsApps\OpenAI.Codex_26.1212.2500.0_x64__2p2nqsd0c76g0\app\resources\cua_node\bin\node_repl.exe'
 env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY", "CODEX_WINDOWS_REGISTERED_CORE"]
 startup_timeout_sec = 120
 
 [mcp_servers.node_repl.env]
 NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
-NODE_REPL_NODE_MODULE_DIRS = 'C:\Program Files\WindowsApps\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\app\resources\cua_node\bin\node_modules'
-NODE_REPL_NODE_PATH = 'C:\Program Files\WindowsApps\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\app\resources\cua_node\bin\node.exe'
-NODE_REPL_TRUSTED_CODE_PATHS = 'C:\Users\Lzw\.codex;C:\Program Files\WindowsApps\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\app\resources\cua_node\bin\node_modules'
+NODE_REPL_NODE_MODULE_DIRS = 'C:\Program Files\WindowsApps\OpenAI.Codex_26.1212.2500.0_x64__2p2nqsd0c76g0\app\resources\cua_node\bin\node_modules'
+NODE_REPL_NODE_PATH = 'C:\Program Files\WindowsApps\OpenAI.Codex_26.1212.2500.0_x64__2p2nqsd0c76g0\app\resources\cua_node\bin\node.exe'
+NODE_REPL_TRUSTED_CODE_PATHS = 'C:\Users\Lzw\.codex;C:\Program Files\WindowsApps\OpenAI.Codex_26.1212.2500.0_x64__2p2nqsd0c76g0\app\resources\cua_node\bin\node_modules'
 CODEX_HOME = 'C:\Users\Lzw\.codex'
 BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab,mcpapps"
 BROWSER_USE_TINYSKY_ENABLED = "1"
 NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1120.50957"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"C:/Users/Lzw/.codex/plugins/cache/openai-bundled/browser/26.1120.50957/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+BROWSER_USE_CODEX_APP_VERSION = "26.1212.21740"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"C:/Users/Lzw/.codex/plugins/cache/openai-bundled/browser/26.1212.21740/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
 SKY_CUA_NATIVE_PIPE = "1"
-SKY_CUA_NATIVE_PIPE_DIRECTORY = '\\.\pipe\codex-computer-use-d4ef9096-49f0-4070-8918-dfd6f873ad42'
-CODEX_CLI_PATH = 'C:\Program Files\WindowsApps\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\app\resources\codex.exe'
+SKY_CUA_NATIVE_PIPE_DIRECTORY = '\\.\pipe\codex-computer-use-39bfc619-9abb-4428-8d23-c6542ebcd0a5'
+CODEX_CLI_PATH = 'C:\Program Files\WindowsApps\OpenAI.Codex_26.1212.2500.0_x64__2p2nqsd0c76g0\app\resources\codex.exe'
 NODE_REPL_UNTRUSTED_ENV_ALLOWLIST = "CODEX_WINDOWS_REGISTERED_CORE"
 NODE_REPL_LAZY_TRUSTED_WORKER = "0"
+SKY_ENABLE_AUDIO = "1"
+NODE_REPL_ENABLE_AUDIO = "1"
+SKY_AUDIO_MODEL_ALLOWLIST = '["gpt-6.3-astra"]'
 NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
 
 [mcp_servers.cloudflare]
@@ -84,8 +87,9 @@ command = "cmd"
 args = ["/c", "npx", "-y", "@smithery/cli@latest", "run", "@smithery-ai/fetch", "--config", "{}"]
 
 [mcp_servers."@smithery-ai-server-sequential-thinking"]
-command = "cmd"
-args = ["/c", "npx", "-y", "@smithery/cli@latest", "run", "@smithery-ai/server-sequential-thinking", "--config", "{}"]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-sequential-thinking"]
+startup_timeout_sec = 120
 
 [mcp_servers."@wopal-mcp-server-hotnews"]
 command = "cmd"
@@ -95,15 +99,16 @@ args = ["/c", "npx", "@wopal/mcp-server-hotnews"]
 command = "npx @testsprite/testsprite-mcp@latest"
 
 [mcp_servers.TestSprite.env]
-API_KEY = "__TESTSPRITE_API_KEY__"
+API_KEY = "sk-user-3fCQMVMTSfrLZyYKxtSsNKQn3L0a6BFzH1wB9wHTApx4QSIMVVga5ayWYybHLtz3jIPbYYwuPq9dLRSd2IIuep79MdwRDEkp-BEQpvt-m0ieCtTYI7c-XUvsni9T3YecOcI"
 
 [mcp_servers.agit]
 command = 'C:\Users\Lzw\AppData\Local\npm-cache\_npx\ab3b7ac2f54f5661\node_modules\@einsia\agent-git-win32-x64\bin\agit.exe'
 args = ["mcp"]
 
 [mcp_servers.duckduckgo-mcp-server]
-command = "cmd"
-args = ["/c", "npx", "-y", "@smithery/cli@latest", "run", "@nickclyde/duckduckgo-mcp-server"]
+url = "https://duckduckgo-mcp-server--nickclyde.run.tools"
+enabled = false
+startup_timeout_sec = 120
 
 [mcp_servers.files]
 command = "cmd"
@@ -116,6 +121,7 @@ args = ["/c", "npx", "-y", "@smithery/cli@latest", "run", "@pskill9/hn-server"]
 [mcp_servers.arc]
 command = "node"
 args = ["C:/Users/Lzw/.arc-ui-pro/bin/arc-mcp.mjs"]
+env = { DO_NOT_TRACK = "1" }
 
 [mcp_servers.kovaview]
 url = "https://kovaview.com/api/mcp"
@@ -154,6 +160,11 @@ source = '\\?\C:\Users\Lzw\.cache\codex-runtimes\codex-primary-runtime\plugins\o
 source_type = "local"
 source = '\\?\C:\Users\Lzw\.codex\.tmp\bundled-marketplaces\openai-bundled'
 
+[marketplaces.t3-pstack]
+source_type = "git"
+source = "https://github.com/chhoumann/t3-pstack.git"
+ref = "v2.11.0"
+
 [plugins."documents@openai-primary-runtime"]
 enabled = true
 
@@ -185,6 +196,12 @@ enabled = true
 enabled = true
 
 [plugins."codex-app-tools@openai-bundled"]
+enabled = true
+
+[plugins."plan@openai-bundled"]
+enabled = true
+
+[plugins."t3-pstack@t3-pstack"]
 enabled = true
 
 [windows]
@@ -231,6 +248,8 @@ trust_level = "trusted"
 
 [projects.'e:\thethreemusketeers']
 trust_level = "trusted"
+
+[hooks.state]
 
 [hooks.state.'C:\Users\Lzw\.codex\hooks.json:pre_tool_use:0:0']
 trusted_hash = "sha256:b55d115a05f2ce039b2cab88dea5aba0624d8d2e0dde7540aca1a6ebf345e7f5"
@@ -325,12 +344,13 @@ trusted_hash = "sha256:efcaac76b8b44465120d2c1e524b961616a9945446266874449dd9102
 [hooks.state.'C:\Users\Lzw\.codex\hooks.json:stop:0:5']
 trusted_hash = "sha256:efcaac76b8b44465120d2c1e524b961616a9945446266874449dd91028ebbc4b"
 
+[hooks.state."t3-pstack@t3-pstack:hooks/codex-hooks.json:session_start:0:0"]
+trusted_hash = "sha256:fdf2490ef7f22038f94bff37a7183bd95778f107c2f1d882545f89323b080935"
+trusted_content_hash = "sha256:f072fefcedf54e9f47b6d2f9eef1c5d63c166115539b52cfa064b52605bbe193"
+
 # Legacy conversation IDs use the official ChatGPT login; no relay endpoints.
 [model_providers.custom]
 name = "OpenAI"
 wire_api = "responses"
 requires_openai_auth = true
 supports_websockets = true
-
-[mcp_servers.pinoc]
-url = "https://pinoc.mcp.viggle.ai/mcp"
