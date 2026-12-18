@@ -58,11 +58,11 @@ sync_skills "$HOME/.agents/skills"
 sync_skills "$HOME/.pi/agent/skills"
 sync_skills "$HOME/.claude/skills"
 
-# 2. Pi
+# 2. Pi（models.json 只在首次配置时渲染，避免覆盖本机已登录 provider）
 mkdir -p "$HOME/.pi/agent"
 cp "$AGENTS_DIR/pi/settings.json" "$HOME/.pi/agent/settings.json"
 echo "[同步] ~/.pi/agent/settings.json"
-[ -f "$AGENTS_DIR/pi/models.json.tmpl" ] && render "$AGENTS_DIR/pi/models.json.tmpl" "$HOME/.pi/agent/models.json" || true
+[ ! -f "$HOME/.pi/agent/models.json" ] && [ -f "$AGENTS_DIR/pi/models.json.tmpl" ] && render "$AGENTS_DIR/pi/models.json.tmpl" "$HOME/.pi/agent/models.json" || true
 
 # 3. Claude Code
 mkdir -p "$HOME/.claude"
