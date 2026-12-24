@@ -209,3 +209,7 @@ command = "/Applications/ACE Studio.app/Contents/Helpers/ace-mcp-server"
 
 [plugins."acestudio@acestudio"]
 enabled = true
+
+[mcp_servers.uistacks]
+url = "https://uistacks.777666.best/mcp"
+http_headers_helper = '''/usr/bin/awk '/^UISTACKS_MCP_TOKEN=[A-Za-z0-9._~+\/-]+=*$/ {sub(/^UISTACKS_MCP_TOKEN=/, ""); t=$0; n++} END {if (n!=1) exit 1; printf "{\"Authorization\":\"Bearer %s\"}\n", t}' "$HOME/.config/dotfiles/secrets.env"'''
