@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pixel Art Pipeline"
+  short_description: "从一帧原画到可交互的像素场景，拆层、设计运动并实机验收"
+  default_prompt: "使用 $pixel-art-pipeline，为当前项目制作一个可运行的像素场景，对比实际机位的颗粒、动作和输入反馈。"
