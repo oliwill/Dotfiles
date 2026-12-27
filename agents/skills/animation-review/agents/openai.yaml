@@ -1,0 +1,4 @@
+interface:
+  display_name: "动画逐镜审片"
+  short_description: "根据样片区分表演、节奏、受力与合成问题，设计单变量对照"
+  default_prompt: "用 $animation-review 审看这段动画，指出最影响理解的一处问题并给出可复查的改法。"
