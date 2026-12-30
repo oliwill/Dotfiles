@@ -16,3 +16,10 @@ PowerShell 启动时通过 Git for Windows 的 Bash 执行 `agents/sync.sh`。�
 `python -I -B agents/windows/skills.py` 只列出断链、旧路径文件、同名入口和重复 pstack 的数量。隔离需要传入与当前检查完全一致的分类数。该操作只移动 Windows 入口，保留目标库。发现同名路径被重建时，恢复会拒绝覆盖。
 
 隔离清单和原始入口位于 `%USERPROFILE%\AppData\Local\Dotfiles\SkillArchives\时间戳`。恢复时执行 `python -I -B agents/windows/skills.py restore 时间戳`。日常同步不自动隔离技能。Magpie 或其他安装管理器更新后可重新检查。
+
+## Windows 就绪检查和任务恢复
+
+- 在 PowerShell 用 `Get-AgentHealth` 查看 T3 当前进程、回环 HTTP 应答、上次任务、下次时间、限额开关、MCP 启动路径和近一天未就绪告警。也可直接执行 `python -I -B -X utf8 "$HOME/Dotfiles/agents/windows/continuity.py"`。`missed` 表示上次漏跑，`overdue` 表示排定时间已过五分钟仍未更新。云端工具是否可用以当前会话工具清单为准。
+- 本机使用当前用户的交互式任务 `Dotfiles T3 Readiness` 和 `Dotfiles T3 Schedule Check`。登录以及本地时间周五 17:40、17:55 检查，离线时按需启动安装版的 CLI。周五 18:15 只读检查，返回码 2 表示服务未就绪，3 表示上次任务失败或过期。状态在 `%LOCALAPPDATA%/Dotfiles/Continuity/readiness.jsonl`。用户注销、电脑关闭或休眠时不保证运行，不会唤醒机器或补发清理请求。关闭当前 T3 后，下一次就绪检查仍会按需启动。改变排期或安装原生服务前先停用这两个本机任务。仅同步文件不会注册任务。
+- `mcp-windows.py install` 使用本机 Node 和 npm，在本机用户目录安装固定版本的两个程序，不执行包安装脚本。`clients.py` 只预览需修复的客户端命令。`mcp-check.py --live` 核对这三个启动入口，并以临时用户目录和测试凭据进行本地协议发现，不调用业务工具。真实 API 凭据只留在本机。更新依赖时另建目录，跑完握手再切换命令。
+- `guidance.md` 由 Windows 同步逻辑拼接在本机 Codex 指令末尾。`skills/windows-continuity` 提供分批、配额等待、公开页面备用读取和中断核对流程。项目的输入、产物和恢复记录不应进入本仓库。

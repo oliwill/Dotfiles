@@ -143,10 +143,18 @@ def codex(collect=False):
     return write(LOCAL, result.encode("utf-8-sig" if live.startswith(b"\xef\xbb\xbf") else "utf-8"), live)
 
 
+def with_guidance(base, addition):
+    # Never modify the common instruction file.
+    start = b"<!-- windows-continuity -->"
+    end = b"<!-- /windows-continuity -->"
+    require(start not in base and end not in base, "Review guidance markers")
+    return b"\n".join([base.rstrip(b"\r\n"), b"", start, addition.strip(), end, b""])
+
+
 def distribute(previous=None):
     """Only apply new files or fast-forward files identical to the previous source."""
     written = kept = 0
-    def install(source, dest):
+    def install(source, dest, overlay=None):
         nonlocal written, kept
         if not source.is_file() or source.is_symlink():
             return
@@ -154,14 +162,24 @@ def distribute(previous=None):
             kept += 1
             return
         data = source.read_bytes()
+        if overlay is not None:
+            require(overlay.is_file() and overlay.resolve() == overlay, "Review Windows guidance")
+            data = with_guidance(data, overlay.read_bytes())
         before = dest.read_bytes() if dest.is_file() else None
         if before is not None:
             if before.replace(b"\r\n", b"\n") == data.replace(b"\r\n", b"\n"):
+                return
+            if overlay is not None and before == source.read_bytes():
+                written += int(write(dest, data, before))
                 return
             if not previous:
                 kept += 1
                 return
             old = git("show", previous + ":" + source.relative_to(REPO).as_posix(), check=False)
+            if overlay is not None and not old.returncode:
+                prior = git("show", previous + ":" + overlay.relative_to(REPO).as_posix(), check=False)
+                if not prior.returncode:
+                    old.stdout = with_guidance(old.stdout, prior.stdout)
             if old.returncode or old.stdout.replace(b"\r\n", b"\n") != before.replace(b"\r\n", b"\n"):
                 kept += 1
                 return
@@ -195,7 +213,8 @@ def distribute(previous=None):
         ("pi/settings.json", ".pi/agent/settings.json"), ("gemini/GEMINI.md", ".gemini/GEMINI.md"),
         ("paseo/config.json", ".paseo/config.json"), ("omp/config-windows.yml", ".omp/agent/config.yml"),
     ]:
-        install(AGENTS / origin, HOME / dest)
+        overlay = AGENTS / "windows/guidance.md" if origin == "codex/AGENTS.md" else None
+        install(AGENTS / origin, HOME / dest, overlay)
     print(f"[windows] installed={written} preserved={kept}")
 
 
