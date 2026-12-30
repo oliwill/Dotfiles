@@ -1,3 +1,4 @@
+# Windows defaults. Runtime, desktop, plugins, hooks and trust remain local.
 model = "gpt-6.3-astra"
 model_reasoning_effort = "high"
 
@@ -5,7 +6,6 @@ model_provider = "openai"
 forced_login_method = "chatgpt"
 
 
-notify = [ "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.2500.0_x64__2p2nqsd0c76g0\\app\\resources\\cua_node\\bin\\node_modules\\@oai\\sky\\bin\\windows\\codex-computer-use.exe", "turn-ended" ]
 [mcp_servers.utools]
 url = "http://127.0.0.1:3501/mcp"
 
@@ -34,35 +34,6 @@ url = "https://open.bigmodel.cn/api/mcp/zread/mcp"
 [mcp_servers.zread.http_headers]
 Authorization = "Bearer __GLM_API_KEY__"
 
-[mcp_servers.node_repl]
-args = []
-command = 'C:\Program Files\WindowsApps\OpenAI.Codex_26.1212.2500.0_x64__2p2nqsd0c76g0\app\resources\cua_node\bin\node_repl.exe'
-env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY", "CODEX_WINDOWS_REGISTERED_CORE"]
-startup_timeout_sec = 120
-
-[mcp_servers.node_repl.env]
-NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
-NODE_REPL_NODE_MODULE_DIRS = 'C:\Program Files\WindowsApps\OpenAI.Codex_26.1212.2500.0_x64__2p2nqsd0c76g0\app\resources\cua_node\bin\node_modules'
-NODE_REPL_NODE_PATH = 'C:\Program Files\WindowsApps\OpenAI.Codex_26.1212.2500.0_x64__2p2nqsd0c76g0\app\resources\cua_node\bin\node.exe'
-NODE_REPL_TRUSTED_CODE_PATHS = 'C:\Users\Lzw\.codex;C:\Program Files\WindowsApps\OpenAI.Codex_26.1212.2500.0_x64__2p2nqsd0c76g0\app\resources\cua_node\bin\node_modules'
-CODEX_HOME = 'C:\Users\Lzw\.codex'
-BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab,mcpapps"
-BROWSER_USE_TINYSKY_ENABLED = "1"
-NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
-NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
-BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1212.21740"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"C:/Users/Lzw/.codex/plugins/cache/openai-bundled/browser/26.1212.21740/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
-SKY_CUA_NATIVE_PIPE = "1"
-SKY_CUA_NATIVE_PIPE_DIRECTORY = '\\.\pipe\codex-computer-use-39bfc619-9abb-4428-8d23-c6542ebcd0a5'
-CODEX_CLI_PATH = 'C:\Program Files\WindowsApps\OpenAI.Codex_26.1212.2500.0_x64__2p2nqsd0c76g0\app\resources\codex.exe'
-NODE_REPL_UNTRUSTED_ENV_ALLOWLIST = "CODEX_WINDOWS_REGISTERED_CORE"
-NODE_REPL_LAZY_TRUSTED_WORKER = "0"
-SKY_ENABLE_AUDIO = "1"
-NODE_REPL_ENABLE_AUDIO = "1"
-SKY_AUDIO_MODEL_ALLOWLIST = '["gpt-6.3-astra"]'
-NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
-
 [mcp_servers.cloudflare]
 url = "https://mcp.cloudflare.com/mcp"
 
@@ -79,6 +50,7 @@ url = "https://docs.mcp.cloudflare.com/mcp"
 url = "https://observability.mcp.cloudflare.com/mcp"
 
 [mcp_servers.playwright]
+enabled = false
 command = "npx"
 args = ["-y", "@playwright/mcp@latest", "--isolated"]
 
@@ -87,11 +59,13 @@ command = "cmd"
 args = ["/c", "npx", "-y", "@smithery/cli@latest", "run", "@smithery-ai/fetch", "--config", "{}"]
 
 [mcp_servers."@smithery-ai-server-sequential-thinking"]
+enabled = false
 command = "npx"
 args = ["-y", "@modelcontextprotocol/server-sequential-thinking"]
 startup_timeout_sec = 120
 
 [mcp_servers."@wopal-mcp-server-hotnews"]
+enabled = false
 command = "cmd"
 args = ["/c", "npx", "@wopal/mcp-server-hotnews"]
 
@@ -99,10 +73,11 @@ args = ["/c", "npx", "@wopal/mcp-server-hotnews"]
 command = "npx @testsprite/testsprite-mcp@latest"
 
 [mcp_servers.TestSprite.env]
-API_KEY = "sk-user-3fCQMVMTSfrLZyYKxtSsNKQn3L0a6BFzH1wB9wHTApx4QSIMVVga5ayWYybHLtz3jIPbYYwuPq9dLRSd2IIuep79MdwRDEkp-BEQpvt-m0ieCtTYI7c-XUvsni9T3YecOcI"
+API_KEY = "__TESTSPRITE_API_KEY__"
 
 [mcp_servers.agit]
-command = 'C:\Users\Lzw\AppData\Local\npm-cache\_npx\ab3b7ac2f54f5661\node_modules\@einsia\agent-git-win32-x64\bin\agit.exe'
+enabled = false
+command = '__WINDOWS_HOME__\AppData\Local\npm-cache\_npx\ab3b7ac2f54f5661\node_modules\@einsia\agent-git-win32-x64\bin\agit.exe'
 args = ["mcp"]
 
 [mcp_servers.duckduckgo-mcp-server]
@@ -111,98 +86,23 @@ enabled = false
 startup_timeout_sec = 120
 
 [mcp_servers.files]
+enabled = false
 command = "cmd"
-args = ["/c", "npx", "-y", "@modelcontextprotocol/server-filesystem", "C:/Users/Lzw/Desktop"]
+args = ["/c", "npx", "-y", "@modelcontextprotocol/server-filesystem", "__WINDOWS_HOME__/Desktop"]
 
 [mcp_servers.hn-server]
 command = "cmd"
 args = ["/c", "npx", "-y", "@smithery/cli@latest", "run", "@pskill9/hn-server"]
 
 [mcp_servers.arc]
+enabled = false
 command = "node"
-args = ["C:/Users/Lzw/.arc-ui-pro/bin/arc-mcp.mjs"]
+args = ["__WINDOWS_HOME__/.arc-ui-pro/bin/arc-mcp.mjs"]
 env = { DO_NOT_TRACK = "1" }
 
 [mcp_servers.kovaview]
 url = "https://kovaview.com/api/mcp"
 bearer_token_env_var = "KOVAVIEW_API_KEY"
-
-[desktop]
-toys-confetti-enabled = true
-enabled-reasoning-efforts = [
-    "low",
-    "medium",
-    "high",
-    "xhigh",
-    "ultra",
-    "persistent",
-    "none",
-    "minimal",
-    "max",
-]
-external-agent-import-sync-item-types = "all"
-appearanceLightCodeThemeId = "codex"
-conversationDetailMode = "STEPS_COMMANDS"
-agent-usage-reset-enabled = true
-keepRemoteControlAwakeWhilePluggedIn = true
-selected-avatar-id = "pet_6acdc0af22708191a4c300832c960034"
-
-appearanceTheme = "light"
-appearanceLightChromeTheme = { accent = "#52769A", contrast = 64, fonts = { code = "Cascadia Code", ui = "Segoe UI" }, ink = "#303D4B", opaqueWindows = true, semanticColors = { diffAdded = "#BCE8CF", diffRemoved = "#F7B8CE", skill = "#52769A" }, surface = "#F9FAFC" }
-migratedFollowUpQueueToSteer = true
-show-context-window-usage = true
-
-[marketplaces.openai-primary-runtime]
-source_type = "local"
-source = '\\?\C:\Users\Lzw\.cache\codex-runtimes\codex-primary-runtime\plugins\openai-primary-runtime'
-
-[marketplaces.openai-bundled]
-source_type = "local"
-source = '\\?\C:\Users\Lzw\.codex\.tmp\bundled-marketplaces\openai-bundled'
-
-[marketplaces.t3-pstack]
-source_type = "git"
-source = "https://github.com/chhoumann/t3-pstack.git"
-ref = "v2.11.0"
-
-[plugins."documents@openai-primary-runtime"]
-enabled = true
-
-[plugins."pdf@openai-primary-runtime"]
-enabled = true
-
-[plugins."spreadsheets@openai-primary-runtime"]
-enabled = true
-
-[plugins."presentations@openai-primary-runtime"]
-enabled = true
-
-[plugins."template-creator@openai-primary-runtime"]
-enabled = true
-
-[plugins."browser@openai-bundled"]
-enabled = true
-
-[plugins."unified-computer-use@openai-bundled"]
-enabled = true
-
-[plugins."chrome@openai-bundled"]
-enabled = true
-
-[plugins."computer-use@openai-bundled"]
-enabled = true
-
-[plugins."visualize@openai-bundled"]
-enabled = true
-
-[plugins."codex-app-tools@openai-bundled"]
-enabled = true
-
-[plugins."plan@openai-bundled"]
-enabled = true
-
-[plugins."t3-pstack@t3-pstack"]
-enabled = true
 
 [windows]
 sandbox = "elevated"
@@ -240,115 +140,6 @@ memories = true
 generate_memories = true
 use_memories = true
 
-[projects.'c:\users\lzw\onedrive\private\vaio cs33\文档\zhiping']
-trust_level = "trusted"
-
-[projects.'c:\users\lzw\onedrive\private\vaio cs33\文档\codextheme']
-trust_level = "trusted"
-
-[projects.'e:\thethreemusketeers']
-trust_level = "trusted"
-
-[hooks.state]
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:pre_tool_use:0:0']
-trusted_hash = "sha256:b55d115a05f2ce039b2cab88dea5aba0624d8d2e0dde7540aca1a6ebf345e7f5"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:pre_tool_use:0:1']
-trusted_hash = "sha256:f4e3c512b2c44078c7d2312010381c4697b5db0acea881a427f8bd10f428c232"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:pre_tool_use:0:2']
-trusted_hash = "sha256:f4e3c512b2c44078c7d2312010381c4697b5db0acea881a427f8bd10f428c232"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:pre_tool_use:0:3']
-trusted_hash = "sha256:f4e3c512b2c44078c7d2312010381c4697b5db0acea881a427f8bd10f428c232"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:pre_tool_use:0:4']
-trusted_hash = "sha256:f4e3c512b2c44078c7d2312010381c4697b5db0acea881a427f8bd10f428c232"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:pre_tool_use:0:5']
-trusted_hash = "sha256:f4e3c512b2c44078c7d2312010381c4697b5db0acea881a427f8bd10f428c232"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:post_tool_use:0:0']
-trusted_hash = "sha256:0da07f745d1cf834148b2159d139acbbed54be785e94f53b22ba81a9a396d989"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:post_tool_use:0:1']
-trusted_hash = "sha256:296031eb8fc0d9ea84a9082ef06d2d94e9ed0050ffa3bed5b91e9b8f4a8275a5"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:post_tool_use:0:2']
-trusted_hash = "sha256:296031eb8fc0d9ea84a9082ef06d2d94e9ed0050ffa3bed5b91e9b8f4a8275a5"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:post_tool_use:0:3']
-trusted_hash = "sha256:296031eb8fc0d9ea84a9082ef06d2d94e9ed0050ffa3bed5b91e9b8f4a8275a5"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:post_tool_use:0:4']
-trusted_hash = "sha256:296031eb8fc0d9ea84a9082ef06d2d94e9ed0050ffa3bed5b91e9b8f4a8275a5"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:post_tool_use:0:5']
-trusted_hash = "sha256:296031eb8fc0d9ea84a9082ef06d2d94e9ed0050ffa3bed5b91e9b8f4a8275a5"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:session_start:0:0']
-trusted_hash = "sha256:46ee8bc1b9a900e22f481c869759742a8dc67eb498aec41345c5092e8e5a56de"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:session_start:0:1']
-trusted_hash = "sha256:ef3904eb8988aeb00ccc82ede8466f49760e0d2e7320cf022ed448040f502995"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:session_start:0:2']
-trusted_hash = "sha256:ef3904eb8988aeb00ccc82ede8466f49760e0d2e7320cf022ed448040f502995"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:session_start:0:3']
-trusted_hash = "sha256:ef3904eb8988aeb00ccc82ede8466f49760e0d2e7320cf022ed448040f502995"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:session_start:0:4']
-trusted_hash = "sha256:ef3904eb8988aeb00ccc82ede8466f49760e0d2e7320cf022ed448040f502995"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:session_start:0:5']
-trusted_hash = "sha256:ef3904eb8988aeb00ccc82ede8466f49760e0d2e7320cf022ed448040f502995"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:session_start:1:0']
-trusted_hash = "sha256:e62adb39985b215c91e5dc045d7f2b9fa5e5f76467ca1cb94e4d27aec54e153d"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:user_prompt_submit:0:0']
-trusted_hash = "sha256:b8f2d3b50285d59596d28d51dd62a0adff5238ec2e1b6e9e2e741f174de04d98"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:user_prompt_submit:0:1']
-trusted_hash = "sha256:f4911c0fc7e6ceb9e85dfdf767fca1a4d1700c8966a4f9b13239731f56ab8a12"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:user_prompt_submit:0:2']
-trusted_hash = "sha256:f4911c0fc7e6ceb9e85dfdf767fca1a4d1700c8966a4f9b13239731f56ab8a12"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:user_prompt_submit:0:3']
-trusted_hash = "sha256:f4911c0fc7e6ceb9e85dfdf767fca1a4d1700c8966a4f9b13239731f56ab8a12"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:user_prompt_submit:0:4']
-trusted_hash = "sha256:f4911c0fc7e6ceb9e85dfdf767fca1a4d1700c8966a4f9b13239731f56ab8a12"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:user_prompt_submit:0:5']
-trusted_hash = "sha256:f4911c0fc7e6ceb9e85dfdf767fca1a4d1700c8966a4f9b13239731f56ab8a12"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:stop:0:0']
-trusted_hash = "sha256:a1ef9edec3266b526d7ca470cb424c5f95f630af99e14438c23d83b3c2f2e266"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:stop:0:1']
-trusted_hash = "sha256:efcaac76b8b44465120d2c1e524b961616a9945446266874449dd91028ebbc4b"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:stop:0:2']
-trusted_hash = "sha256:efcaac76b8b44465120d2c1e524b961616a9945446266874449dd91028ebbc4b"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:stop:0:3']
-trusted_hash = "sha256:efcaac76b8b44465120d2c1e524b961616a9945446266874449dd91028ebbc4b"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:stop:0:4']
-trusted_hash = "sha256:efcaac76b8b44465120d2c1e524b961616a9945446266874449dd91028ebbc4b"
-
-[hooks.state.'C:\Users\Lzw\.codex\hooks.json:stop:0:5']
-trusted_hash = "sha256:efcaac76b8b44465120d2c1e524b961616a9945446266874449dd91028ebbc4b"
-
-[hooks.state."t3-pstack@t3-pstack:hooks/codex-hooks.json:session_start:0:0"]
-trusted_hash = "sha256:fdf2490ef7f22038f94bff37a7183bd95778f107c2f1d882545f89323b080935"
-trusted_content_hash = "sha256:f072fefcedf54e9f47b6d2f9eef1c5d63c166115539b52cfa064b52605bbe193"
-
-# Legacy conversation IDs use the official ChatGPT login; no relay endpoints.
 [model_providers.custom]
 name = "OpenAI"
 wire_api = "responses"

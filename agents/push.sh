@@ -5,6 +5,13 @@
 
 set -euo pipefail
 
+# On the Windows overlay, use Git for Windows and leave the other platforms alone.
+case "$(uname -s)" in
+    MINGW*|MSYS*|CYGWIN*)
+        exec python -I -B -X utf8 "$(dirname "${BASH_SOURCE[0]}")/windows/sync.py" push "$@"
+        ;;
+esac
+
 AGENTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(dirname "$AGENTS_DIR")"
 SECRETS_FILE="${SECRETS_FILE:-$HOME/.config/dotfiles/secrets.env}"

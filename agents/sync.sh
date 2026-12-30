@@ -5,6 +5,13 @@
 
 set -uo pipefail
 
+# On the Windows overlay, use Git for Windows and leave the other platforms alone.
+case "$(uname -s)" in
+    MINGW*|MSYS*|CYGWIN*)
+        exec python -I -B -X utf8 "$(dirname "${BASH_SOURCE[0]}")/windows/sync.py" sync "$@"
+        ;;
+esac
+
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO" || exit 0
 
