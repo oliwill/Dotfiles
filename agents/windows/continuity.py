@@ -48,6 +48,31 @@ def status():
         result['coldStartWarnings24h']=cold_starts()
     except Exception:
         result['coldStartWarnings24h']='log unavailable'
+    try:
+        health = runpy.run_path(str(BASE/'mcp-health.py'))
+        result['recentMcp'] = health['recent']()
+        if '--mcp' in sys.argv:
+            result['clientMcp'] = health['cli']()
+    except Exception as exc:
+        result['clientMcp'] = {'status': 'unverified', 'reason': type(exc).__name__}
+    if '--progress' in sys.argv:
+        root = Path.cwd().resolve() / 'work/.agent-progress'
+        if root.resolve() != root:
+            raise ValueError('Unexpected progress folder')
+        jobs = []
+        for p in sorted(root.glob('job-*.json')):
+            if p.resolve() != p or not re.fullmatch(r'job-[a-z0-9_-]{1,60}\.json', p.name):
+                continue
+            try:
+                obj = json.loads(p.read_bytes())
+                state = obj.get('state')
+                if state not in ('pending','unconfirmed','ready','quota','network','auth','complete'):
+                    state = 'unknown'
+                jobs.append(dict(job=p.stem[4:],state=state,confirmed=int(obj['next']),
+                                 total=int(obj['total']),verifiedFiles=len(obj.get('outputs', []))))
+            except (ValueError, OSError, TypeError, KeyError):
+                jobs.append(dict(job=p.stem[4:],state='unreadable'))
+        result['localProgress'] = jobs
     return result
 
 
@@ -64,7 +89,7 @@ def route(reason):
 
 
 if __name__=='__main__':
-    if len(sys.argv)==2:
+    if len(sys.argv)==2 and not sys.argv[1].startswith('--'):
         print(route(sys.argv[1]))
     else:
         print(json.dumps(status(),ensure_ascii=False,indent=2))

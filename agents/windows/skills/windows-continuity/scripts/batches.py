@@ -1,4 +1,4 @@
-"""Run checkpointed, local Node batches. Never repeat an uncertain step implicitly."""
+"""Run checkpointed, local Python or Node batches. Never repeat an uncertain step implicitly."""
 import argparse
 import hashlib
 import json
@@ -46,20 +46,54 @@ def run(args):
     lock = path.with_suffix('.lock')
     require(path.resolve() == path and lock.resolve() == lock, 'Linked progress files are not supported.')
     if args.show:
-        print(path.read_text('utf8'))
+        data = json.loads(path.read_bytes())
+        print(json.dumps({k: data[k] for k in ('total','state','updated','next','until')
+                          if k in data}, ensure_ascii=True))
         return 0
     source = Path(args.script or '').resolve(strict=True)
-    require(source.is_relative_to(here) and source.is_file() and source.suffix in ('.js','.mjs','.cjs'),
-            'Use a reviewed Node script in this workspace.')
+    require(source.is_relative_to(here) and source.is_file() and source.suffix.lower() in ('.js','.mjs','.cjs','.py'),
+            'Use a reviewed Python or Node script in this workspace.')
     require(1 <= args.count <= 100000 and 1 <= args.timeout <= 120, 'Check count and per-step timeout.')
     require(not args.input_file or Path(args.input_file).resolve().is_relative_to(here), 'Input outside workspace.')
-    node = shutil.which('node.exe')
-    require(node, 'Node is not available.')
+    if source.suffix.lower() == '.py':
+        command = [sys.executable, '-B', '-X', 'utf8', str(source)]
+    else:
+        node = shutil.which('node.exe')
+        require(node, 'Node is not available.')
+        command = [node, str(source)]
+    if args.output_pattern:
+        mask = args.output_pattern
+        require(mask.count('{index}') == 1 and not re.search(r'[{}:<>|?*]', mask.replace('{index}', ''))
+                and not Path(mask).is_absolute() and '..' not in Path(mask).parts,
+                'Use one {index} in a local relative output path.')
+
+    def artifact(idx):
+        path = here / args.output_pattern.replace('{index}', str(idx))
+        require(path.resolve() == path and path.is_relative_to(here) and not path.is_relative_to(root)
+                and not path.is_symlink() and path != source and not path.name.startswith('.env'),
+                'Check the workspace output path.')
+        return path
+
+    def proof(idx):
+        item = artifact(idx)
+        require(item.is_file() and item.stat().st_size > 0,
+                'Expected non-empty batch output. Check before resuming.')
+        with item.open('rb') as stream:
+            return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+    def confirm(state):
+        require(signature() == key, 'Input changed during this step. Check before resuming.')
+        if args.output_pattern:
+            state.setdefault('outputs', []).append(proof(state['next']))
+        state['next'] += 1
+
     def signature():
         body = hashlib.sha256(source.read_bytes())
         if args.input_file:
             with Path(args.input_file).open('rb') as stream:
                 body.update(hashlib.file_digest(stream,'sha256').digest())
+        if args.output_pattern:
+            body.update(b'\0outputs\0' + args.output_pattern.encode('utf8'))
         return body.hexdigest()
     key = signature()
     root.mkdir(parents=True,exist_ok=True)
@@ -71,6 +105,10 @@ def run(args):
         require(state['version']==1 and state['digest']==key and state['total']==args.count,
                 'Input, script or count changed. Review the output and choose a new job name.')
         require(0 <= state['next'] <= args.count,'Invalid progress.')
+        if args.output_pattern:
+            require(len(state.get('outputs', [])) == state['next'], 'Incomplete batch evidence.')
+            for i, old in enumerate(state.get('outputs', [])):
+                require(proof(i) == old, 'Earlier output changed. Restore or choose a new job.')
         if state.get('until') and utc()<read_time(state['until']):
             print('Waiting until',state['until'])
             return 4
@@ -79,21 +117,31 @@ def run(args):
                 print('Reconcile step',state['next'],'before retrying. State:',state['state'])
                 return 3
             if args.resolve=='done':
-                state['next']+=1
+                confirm(state)
             state.pop('until',None)
             state['state']='ready'
             save(path,state)
         elif args.resolve:
             raise RuntimeError('No uncertain step to reconcile.')
         pause={'network':75,'quota':76,'auth':77}
+        started = 0
         while state['next']<args.count:
+            if args.limit and started >= args.limit:
+                print('Checkpoint saved',state['next'],'of',state['total'])
+                return 5
             idx=state['next']
             require(signature()==key, 'Input changed. Stopped before the next batch.')
+            if args.output_pattern and os.path.lexists(artifact(idx)):
+                state['state']='unconfirmed'
+                save(path,state)
+                print('Output already exists. Verify it before continuing.')
+                return 3
+            started += 1
             state['state']='pending'
             save(path,state)
             # stdout stays with the caller. The progress record never stores prompts or stdout.
             try:
-                code=subprocess.run([node,str(source),str(idx),str(args.count)],cwd=here,
+                code=subprocess.run([*command,str(idx),str(args.count)],cwd=here,
                                     stdin=subprocess.DEVNULL,timeout=args.timeout,check=False).returncode
             except subprocess.TimeoutExpired:
                 code=-1
@@ -104,7 +152,7 @@ def run(args):
                 save(path,state)
                 print('Stopped at step',idx,'state',state['state'])
                 return 3
-            state['next']+=1
+            confirm(state)
             state['state']='ready'
             save(path,state)
         state['state']='complete'
@@ -120,11 +168,14 @@ if __name__=='__main__':
     parser.add_argument('count',type=int,nargs='?',default=0)
     parser.add_argument('--show',action='store_true')
     parser.add_argument('--input-file')
+    parser.add_argument('--output-pattern')
+    parser.add_argument('--limit', type=int, default=0)
     parser.add_argument('--timeout',type=int,default=45)
     parser.add_argument('--reset-at')
     parser.add_argument('--resolve',choices=('done','retry'))
     try:
         params=parser.parse_args()
+        require(0 <= params.limit <= 100000, 'Check batch limit.')
         if params.reset_at:
             read_time(params.reset_at)
         sys.exit(run(params))

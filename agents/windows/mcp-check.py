@@ -27,12 +27,15 @@ def verify_live():
     cursor = json.loads((home / '.cursor/mcp.json').read_bytes())['mcpServers']
     other = json.loads((home / '.config/mcp/mcp.json').read_bytes())['mcpServers']
     cmds = commands()
-    for cfg, name in [(codex['mcp_servers']['TestSprite'], '@testsprite/testsprite-mcp'),
-                      (cursor['TestSprite'], '@testsprite/testsprite-mcp'),
-                      (other['chrome-devtools'], 'chrome-devtools-mcp')]:
-        if ([Path(cfg['command']), Path(cfg['args'][0])] != list(map(Path,cmds[name][:2]))
-                or cfg['args'][1:] != cmds[name][2:]):
-            raise RuntimeError('Check MCP client configuration')
+    spec = runpy.run_path(str(Path(__file__).with_name('clients.py')))['sprite'](home)
+    if (codex['mcp_servers']['TestSprite'] != spec or
+            cursor['TestSprite'] != dict(spec, env={'DO_NOT_TRACK': '1'})):
+        raise RuntimeError('Check TestSprite launchers')
+    cfg = other['chrome-devtools']
+    expected = cmds['chrome-devtools-mcp']
+    if ([Path(cfg['command']), Path(cfg['args'][0])] != list(map(Path, expected[:2]))
+            or cfg['args'][1:] != expected[2:]):
+        raise RuntimeError('Check Chrome DevTools command')
     print('3 Windows command lines verified')
 
 
@@ -99,6 +102,9 @@ if __name__=='__main__':
     failed=0
     for name,cmd in commands().items():
         try:
+            if name == '@testsprite/testsprite-mcp' and '--live' in sys.argv:
+                spec = runpy.run_path(str(Path(__file__).with_name('clients.py')))['sprite'](Path.home())
+                cmd = [spec['command'], *spec['args'], '--probe']
             count,seconds=inspect(cmd)
             print(name,'tools',count,'seconds',seconds)
         except Exception as exc:

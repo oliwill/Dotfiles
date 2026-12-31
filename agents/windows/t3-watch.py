@@ -3,6 +3,8 @@ import ctypes
 from ctypes import wintypes
 from datetime import datetime, timezone
 import http.client
+from datetime import timedelta
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -37,17 +39,81 @@ def schedule():
     try:
         con.execute("pragma trusted_schema=off")
         con.execute("pragma query_only=on")
-        rows = con.execute("""SELECT next_run_at,last_run_at,last_run_status,
+        rows = con.execute("""SELECT next_run_at,last_run_at,last_run_status,task_id,schedule_json,last_run_queued,
+                          (SELECT r.status FROM orchestration_v2_projection_runs r
+                           WHERE r.thread_id=scheduled_tasks.thread_id
+                             AND r.requested_at>=scheduled_tasks.last_run_at
+                             AND julianday(r.requested_at) <= julianday(scheduled_tasks.last_run_at)+0.125
+                           ORDER BY r.requested_at LIMIT 1),
                           instr(lower(coalesce(last_run_error,'')),'server was not running')>0
                           FROM scheduled_tasks WHERE enabled=1 ORDER BY next_run_at""").fetchall()
     finally:
         con.close()
-    now = datetime.now(timezone.utc)
-    return [dict(next=time_value(n), last=time_value(t), outcome=s if s in
-                 ('failed', 'completed', 'running', 'queued', 'cancelled', 'interrupted') else 'other',
-                 missed=bool(miss and s == "failed"),
-                 overdue=bool(n and (now - datetime.fromisoformat(n.replace("Z", "+00:00"))).total_seconds() > 300))
-            for n, t, s, miss in rows]
+    target = STATE / 'friday.json'
+    tracking = json.loads(target.read_bytes())['id'] if target.is_file() else None
+    return summarize(rows, datetime.now().astimezone(), tracking)
+
+
+def summarize(rows, now, tracking):
+    # Friday 18:00 local. A previous week's completed row cannot verify this occurrence.
+    due = (now - timedelta(days=(now.weekday()-4) % 7)).replace(
+        hour=18, minute=0, second=0, microsecond=0)
+    if now < due:
+        due -= timedelta(days=7)
+    result = []
+    matched = False
+    for n, t, status, task, schedule_data, queued, run, miss in rows:
+        ours = hashlib.sha256(task.encode()).hexdigest() == tracking
+        matched |= ours
+        recent = bool(t and due <= datetime.fromisoformat(t.replace('Z', '+00:00')) <= now)
+        spec = json.loads(schedule_data)
+        expected = (spec.get('type') == 'fixed_time' and spec.get('weekdays') == [5]
+                    and spec.get('timeOfDay') == '18:00')
+        run = run if run in ('completed','running','queued','failed','interrupted','cancelled') else None
+        outcome = status if status in ('succeeded','failed','completed','running','queued',
+                  'cancelled','interrupted') else 'other'
+        late = bool(n and (now - datetime.fromisoformat(n.replace('Z', '+00:00'))).total_seconds() > 300)
+        problem = None
+        if ours:
+            if not expected:
+                problem = 'schedule-changed'
+            elif miss and status == 'failed':
+                problem = 'missed'
+            elif late:
+                problem = 'overdue'
+            elif not recent and now >= due + timedelta(minutes=5):
+                problem = 'no-current-run'
+            elif outcome in ('failed', 'cancelled', 'interrupted'):
+                problem = outcome
+            elif run in ('failed', 'cancelled', 'interrupted'):
+                problem = 'thread-' + run
+            elif outcome in ('queued','running') or (queued and run != 'completed'):
+                problem = 'pending'
+            elif outcome not in ('completed','succeeded'):
+                problem = outcome
+            elif run != 'completed':
+                problem = 'pending'
+            elif not n:
+                problem = 'no-next-run'
+        elif late or outcome == 'failed':
+            problem = 'overdue' if late else 'failed'
+        result.append(dict(next=time_value(n), last=time_value(t), outcome=outcome,
+                           missed=bool(miss and status == 'failed'), overdue=late,
+                           threadEvidence=run, friday=ours, current=recent if ours else None, issue=problem))
+    if not matched:
+        result.append(dict(friday=True, issue='not-enabled' if tracking else 'not-configured',
+                           missed=False, overdue=False, outcome='unknown'))
+    return result
+
+
+def verdict(info):
+    if info['state'] != 'ready':
+        return 2
+    if info['action'] == 'check':
+        issues = {s.get('issue') for s in info['schedule']} - {None}
+        if issues:
+            return 4 if issues == {'pending'} else 3
+    return 0
 
 
 def running(pid):
@@ -144,16 +210,14 @@ def main():
         except Exception as exc:
             info = dict(when=datetime.now().astimezone().isoformat(timespec='seconds'),
                         action=action, state='error', error=type(exc).__name__)
+        info['result'] = verdict(info)
         history = STATE / 'readiness.jsonl'
         require(history.resolve() == history)
         with history.open("a", encoding="utf8") as out:
             out.write(json.dumps(info) + "\n")
         if sys.stdout:
             print(json.dumps(info))
-        if info['state'] != 'ready':
-            sys.exit(2)
-        if action == 'check' and any(x['overdue'] or x['outcome'] == 'failed' for x in info['schedule']):
-            sys.exit(3)
+        sys.exit(info['result'])
 
 
 if __name__ == "__main__":

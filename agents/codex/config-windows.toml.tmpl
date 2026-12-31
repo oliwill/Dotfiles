@@ -70,11 +70,8 @@ command = "cmd"
 args = ["/c", "npx", "@wopal/mcp-server-hotnews"]
 
 [mcp_servers.TestSprite]
-command = "node.exe"
-args = ["__WINDOWS_HOME__/AppData/Local/Dotfiles/Continuity/mcp-1/node_modules/@testsprite/testsprite-mcp/dist/index.js"]
-
-[mcp_servers.TestSprite.env]
-API_KEY = "__TESTSPRITE_API_KEY__"
+command = "python.exe"
+args = ["-I", "-B", "-X", "utf8", "__WINDOWS_HOME__/Dotfiles/agents/windows/testsprite-launch.py"]
 
 [mcp_servers.agit]
 enabled = false
@@ -149,4 +146,4 @@ supports_websockets = true
 
 [mcp_servers.uistacks]
 url = "https://uistacks.777666.best/mcp"
-http_headers_helper = '''powershell.exe -NoProfile -NonInteractive -Command "$t = Get-Content -LiteralPath (Join-Path $HOME '.config/dotfiles/secrets.env') | Where-Object { $_ -cmatch '^UISTACKS_MCP_TOKEN=[A-Za-z0-9._~+/-]+=*$' }; if (@($t).Count -ne 1) { exit 1 }; @{Authorization = 'Bearer ' + ($t -split '=',2)[1]} | ConvertTo-Json -Compress"'''
+http_headers_helper = '"__WINDOWS_PYTHON__" -I -B -X utf8 "__WINDOWS_HOME__/Dotfiles/agents/windows/uistacks-headers.py"'

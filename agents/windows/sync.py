@@ -131,7 +131,8 @@ def codex(collect=False):
     original = template.decode("utf-8")
     if not LOCAL.exists():
         require(not collect, "no local Codex config")
-        return write(LOCAL, render_new(original.replace("__WINDOWS_HOME__", HOME.as_posix())).encode())
+        return write(LOCAL, render_new(original.replace("__WINDOWS_HOME__", HOME.as_posix()).replace(
+            "__WINDOWS_PYTHON__", Path(sys.executable).as_posix())).encode())
     live = LOCAL.read_bytes()
     current = live.decode("utf-8-sig")
     if collect:
